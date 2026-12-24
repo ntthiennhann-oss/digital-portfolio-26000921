@@ -601,11 +601,10 @@
 
     /* AI Ethics Accordion (Task 6) */
     .ethics-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
       margin-top: 12px;
-      align-items: start;
     }
 
     .ethics-item {
@@ -613,6 +612,16 @@
       border-radius: 14px;
       background: var(--surface-solid);
       overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ethics-item.open {
+      border-color: var(--primary);
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.10);
+    }
+
+    .ethics-item.open .ethics-head {
+      color: var(--primary);
     }
 
     .ethics-head {
@@ -771,7 +780,7 @@
     /* Responsive */
     @media (max-width: 860px) {
       .col-8, .col-7, .col-6, .col-5, .col-4 { grid-column: span 12; }
-      .compare-grid, .kanban-board, .ethics-grid, .evidence-gallery { grid-template-columns: 1fr; }
+      .compare-grid, .kanban-board, .evidence-gallery { grid-template-columns: 1fr; }
       .topbar { border-radius: 20px; justify-content: center; }
     }
 
@@ -1441,9 +1450,9 @@
             </div>
           </div>
 
-          <div class="ethics-item open">
+          <div class="ethics-item">
             <button class="ethics-head" onclick="toggleEthics(this)">
-              <span>2. Không đạo văn &amp; Giữ quyền tác giả</span><span>−</span>
+              <span>2. Không đạo văn &amp; Giữ quyền tác giả</span><span>+</span>
             </button>
             <div class="ethics-body">
               <strong>Thách thức:</strong> Sao chép nguyên văn câu trả lời của AI là vi phạm liêm chính học thuật.<br />
@@ -1491,7 +1500,7 @@
             </div>
           </div>
 
-          <div class="ethics-item" style="grid-column: 1 / -1;">
+          <div class="ethics-item">
             <button class="ethics-head" onclick="toggleEthics(this)">
               <span>7. Tuân thủ quy định môn học &amp; Bản quyền sở hữu trí tuệ</span><span>+</span>
             </button>
@@ -1686,12 +1695,20 @@
       });
     }
 
-    // Đóng/mở nguyên tắc Đạo đức AI ở Bài 6
+    // Đóng/mở nguyên tắc Đạo đức AI ở Bài 6 (mỗi lần chỉ mở duy nhất 1 mục)
     function toggleEthics(btn) {
       var item = btn.parentElement;
-      item.classList.toggle('open');
-      var icon = btn.querySelector('span:last-child');
-      if (icon) icon.textContent = item.classList.contains('open') ? '−' : '+';
+      var wasOpen = item.classList.contains('open');
+      document.querySelectorAll('#task6 .ethics-item').forEach(function(el) {
+        el.classList.remove('open');
+        var ic = el.querySelector('.ethics-head span:last-child');
+        if (ic) ic.textContent = '+';
+      });
+      if (!wasOpen) {
+        item.classList.add('open');
+        var icon = btn.querySelector('span:last-child');
+        if (icon) icon.textContent = '−';
+      }
     }
 
     // Chuyển chế độ Sáng / Tối
