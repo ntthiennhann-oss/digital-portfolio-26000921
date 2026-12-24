@@ -605,6 +605,7 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
       margin-top: 12px;
+      align-items: start;
     }
 
     .ethics-item {
@@ -1432,7 +1433,7 @@
         <div class="ethics-grid">
           <div class="ethics-item open">
             <button class="ethics-head" onclick="toggleEthics(this)">
-              <span>1. Minh bạch &amp; Khai báo vai trò AI</span><span>+</span>
+              <span>1. Minh bạch &amp; Khai báo vai trò AI</span><span>−</span>
             </button>
             <div class="ethics-body">
               <strong>Thách thức:</strong> Che giấu việc dùng AI làm sai lệch đánh giá năng lực thật.<br />
@@ -1442,7 +1443,7 @@
 
           <div class="ethics-item open">
             <button class="ethics-head" onclick="toggleEthics(this)">
-              <span>2. Không đạo văn &amp; Giữ quyền tác giả</span><span>+</span>
+              <span>2. Không đạo văn &amp; Giữ quyền tác giả</span><span>−</span>
             </button>
             <div class="ethics-body">
               <strong>Thách thức:</strong> Sao chép nguyên văn câu trả lời của AI là vi phạm liêm chính học thuật.<br />
@@ -1689,6 +1690,8 @@
     function toggleEthics(btn) {
       var item = btn.parentElement;
       item.classList.toggle('open');
+      var icon = btn.querySelector('span:last-child');
+      if (icon) icon.textContent = item.classList.contains('open') ? '−' : '+';
     }
 
     // Chuyển chế độ Sáng / Tối
