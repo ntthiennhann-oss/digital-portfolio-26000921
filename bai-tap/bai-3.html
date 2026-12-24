@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 3: Viết Prompt hiệu quả | Digital Portfolio – Nguyễn Thế Thiện Nhân</title>
+  <meta name="description" content="Bài 3 (Mục 3.4): So sánh Prompt ban đầu và Prompt cải tiến theo khung R-T-C-F-C cho hai tác vụ học tập.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#noi-dung-chinh">Bỏ qua đến nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html" aria-label="Trang chủ Digital Portfolio Nguyễn Thế Thiện Nhân">
+        <span class="brand-mark" aria-hidden="true">TN</span>
+        <span class="brand-meta">
+          <span>Nguyễn Thế Thiện Nhân</span>
+          <span class="brand-sub">MSSV: 26000921 • ĐH Khoa học Tự nhiên</span>
+        </span>
+      </a>
+
+      <nav aria-label="Điều hướng chính">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Giới thiệu</a></li>
+          <li><a href="../du-an.html" class="active" aria-current="page">Dự án</a></li>
+          <li><a href="../tong-ket.html">Tổng kết</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Chuyển chế độ sáng tối"></button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="nav-links">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="noi-dung-chinh">
+    <section class="hero">
+      <div class="container hero-inner">
+        <nav class="breadcrumb" aria-label="Đường dẫn trang">
+          <a href="../index.html">Giới thiệu</a>
+          <span aria-hidden="true">›</span>
+          <a href="../du-an.html">Dự án</a>
+          <span aria-hidden="true">›</span>
+          <span>Bài 3</span>
+        </nav>
+        <span class="eyebrow">Bài 3 • Mục 3.4: Viết Prompt hiệu quả cho các tác vụ học tập</span>
+        <h1>Tổng quan về Trí tuệ nhân tạo</h1>
+        <p class="hero-lead">
+          Áp dụng khung cấu trúc 5 yếu tố R-T-C-F-C để biến những câu hỏi chung chung thành chỉ dẫn rõ ràng, cá nhân hóa cho các tác vụ học tập đại học.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container article-stack">
+        <article class="article-block reveal">
+          <div class="block-header">
+            <span class="block-num">1</span>
+            <h2>Mục tiêu</h2>
+          </div>
+          <ul>
+            <li>Hiểu cách mô hình ngôn ngữ lớn (LLM) xử lý ngữ cảnh, vai trò và ràng buộc đầu ra.</li>
+            <li>Vận dụng khung <strong>R-T-C-F-C</strong> (<em>Role – Vai trò, Task – Nhiệm vụ, Context – Bối cảnh, Format – Định dạng, Constraints – Ràng buộc</em>) để nâng cao độ chính xác và tính ứng dụng của kết quả hỗ trợ học tập.</li>
+          </ul>
+        </article>
+
+        <article class="article-block reveal">
+          <div class="block-header">
+            <span class="block-num">2</span>
+            <h2>Quá trình thực hiện</h2>
+          </div>
+          <ol>
+            <li><strong>Chọn 2 tác vụ học tập tiêu biểu:</strong> Tác vụ A – Giải thích &amp; phân biệt 4 khái niệm AI nền tảng (AI, Machine Learning, Deep Learning, Generative AI); Tác vụ B – Lập kế hoạch ôn thi 5 ngày cá nhân hóa theo quỹ thời gian rảnh buổi tối.</li>
+            <li><strong>Thử nghiệm vòng 1 (Prompt cơ bản):</strong> Đưa câu hỏi ngắn gọn, thiếu ngữ cảnh và ghi nhận hạn chế của câu trả lời ban đầu.</li>
+            <li><strong>Cải tiến vòng 2 theo khung R-T-C-F-C:</strong> Xác định rõ vai trò chuyên gia, đối tượng người học, yêu cầu định dạng bảng biểu, ràng buộc độ dài và bài tập tự kiểm tra.</li>
+            <li><strong>So sánh &amp; đúc kết:</strong> Đối chiếu hai phiên bản và rút ra 5 quy tắc vàng khi viết Prompt học tập.</li>
+          </ol>
+        </article>
+
+        <article class="article-block reveal">
+          <div class="block-header">
+            <span class="block-num">3</span>
+            <h2>Sản phẩm và minh chứng</h2>
+          </div>
+
+          <div class="interactive-panel" id="prompt-comparator">
+            <div class="panel-toolbar">
+              <h3>So sánh hai Prompt cạnh nhau (Chuyển tác vụ để đối chiếu)</h3>
+              <div class="filter-pills" role="tablist" aria-label="Chọn tác vụ học tập" style="margin-bottom:0;">
+                <button type="button" class="pill-btn active" role="tab" aria-selected="true" data-prompt-tab="task-a">Tác vụ A: Phân biệt khái niệm AI</button>
+                <button type="button" class="pill-btn" role="tab" aria-selected="false" data-prompt-tab="task-b">Tác vụ B: Lập lịch ôn thi 5 ngày</button>
+              </div>
+            </div>
+
+            <div class="prompt-compare" data-prompt-panel="task-a">
+              <div class="prompt-card before">
+                <div class="prompt-card-head">
+                  <span class="status-badge warn">Prompt ban đầu • Thiếu cấu trúc</span>
+                  <button type="button" class="btn btn-secondary btn-sm" data-copy-target="prompt-a-before">Sao chép</button>
+                </div>
+                <div class="prompt-text" id="prompt-a-before">
+                  “Giải thích AI, Machine Learning, Deep Learning và Generative AI.”
+                </div>
+                <p class="prompt-eval">
+                  <strong>Hạn chế:</strong> Câu trả lời thường dài dòng, nhiều thuật ngữ kỹ thuật hàn lâm, khó nhìn rõ ranh giới khác biệt giữa 4 khái niệm và thiếu ví dụ thực tế gần gũi với sinh viên.
+                </p>
+              </div>
+
+              <div class="prompt-card after">
+                <div class="prompt-card-head">
+                  <span class="status-badge ok">Prompt cải tiến • Khung R-T-C-F-C</span>
+                  <button type="button" class="btn btn-secondary btn-sm" data-copy-target="prompt-a-after">Sao chép</button>
+                </div>
+                <div class="prompt-text" id="prompt-a-after">
+                  <span class="rtcfc-tag">Vai trò:</span> Bạn là giảng viên đại học môn Công nghệ số giảng dễ hiểu.<br>
+                  <span class="rtcfc-tag">Nhiệm vụ:</span> Phân biệt 4 khái niệm: AI, Machine Learning, Deep Learning và Generative AI.<br>
+                  <span class="rtcfc-tag">Bối cảnh:</span> Tôi là sinh viên năm nhất cần hiểu bản chất để viết tiểu luận.<br>
+                  <span class="rtcfc-tag">Định dạng:</span> Trình bày bằng 1 bảng so sánh (Khái niệm, Bản chất dưới 25 từ, Mối quan hệ bao hàm, 1 ví dụ sinh viên hay dùng) + 3 câu trắc nghiệm kèm đáp án.<br>
+                  <span class="rtcfc-tag">Ràng buộc:</span> Tránh công thức toán học phức tạp, dùng tiếng Việt tự nhiên.
+                </div>
+                <p class="prompt-eval">
+                  <strong>Cải thiện rõ rệt:</strong> Đầu ra trực quan dạng bảng, thể hiện rõ quan hệ bao hàm (<code>AI ⊃ ML ⊃ DL ⊃ GenAI</code>), có ví dụ đời thực và câu hỏi tự kiểm tra ngay lập tức.
+                </p>
+              </div>
+            </div>
+
+            <div class="prompt-compare" data-prompt-panel="task-b" hidden>
+              <div class="prompt-card before">
+                <div class="prompt-card-head">
+                  <span class="status-badge warn">Prompt ban đầu • Thiếu cấu trúc</span>
+                  <button type="button" class="btn btn-secondary btn-sm" data-copy-target="prompt-b-before">Sao chép</button>
+                </div>
+                <div class="prompt-text" id="prompt-b-before">
+                  “Lập giúp tôi kế hoạch ôn thi môn Nhập môn Công nghệ số trong 5 ngày.”
+                </div>
+                <p class="prompt-eval">
+                  <strong>Hạn chế:</strong> Lịch ôn chung chung theo kiểu chia đều từng chương, không tính đến quỹ thời gian rảnh thực tế mỗi ngày và không gợi ý phương pháp ghi nhớ chủ động.
+                </p>
+              </div>
+
+              <div class="prompt-card after">
+                <div class="prompt-card-head">
+                  <span class="status-badge ok">Prompt cải tiến • Khung R-T-C-F-C</span>
+                  <button type="button" class="btn btn-secondary btn-sm" data-copy-target="prompt-b-after">Sao chép</button>
+                </div>
+                <div class="prompt-text" id="prompt-b-after">
+                  <span class="rtcfc-tag">Vai trò:</span> Bạn là chuyên gia phương pháp học tập (Active Recall &amp; Spaced Repetition).<br>
+                  <span class="rtcfc-tag">Nhiệm vụ:</span> Thiết kế lịch ôn thi 5 ngày cho 6 chương môn Công nghệ số &amp; AI.<br>
+                  <span class="rtcfc-tag">Bối cảnh:</span> Tôi chỉ rảnh 2 giờ/tối (20:00–22:00); hiện đang yếu nhất Chương 2 và Chương 6.<br>
+                  <span class="rtcfc-tag">Định dạng:</span> Bảng theo từng ngày gồm Khung giờ, Nội dung trọng tâm, Phương pháp học chủ động và Đầu ra cần đạt.<br>
+                  <span class="rtcfc-tag">Ràng buộc:</span> Dành ít nhất 30% thời lượng cho 2 chương yếu và 1 buổi làm đề thi thử vào Ngày 5.
+                </div>
+                <p class="prompt-eval">
+                  <strong>Cải thiện rõ rệt:</strong> Lịch trình bám sát khung 20:00–22:00, ưu tiên đúng 2 chương yếu và tích hợp phương pháp ôn tập chủ động áp dụng được ngay.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <figure class="evidence-figure">
+            <img src="../assets/bai3-so-sanh-prompt.png" data-lightbox alt="Bảng tổng hợp so sánh Prompt ban đầu và Prompt cải tiến theo khung R-T-C-F-C cho Tác vụ A và Tác vụ B">
+            <figcaption>Hình 3.1: Bảng tổng hợp so sánh Prompt ban đầu và Prompt cải tiến (Khung R-T-C-F-C) — bấm để phóng to.</figcaption>
+          </figure>
+
+          <div class="callout">
+            <strong>5 Quy tắc vàng khi viết Prompt học tập:</strong>
+            (1) Luôn gán vai trò &amp; trình độ người học;
+            (2) Chỉ rõ định dạng đầu ra;
+            (3) Chia nhỏ nhiệm vụ phức tạp;
+            (4) Đặt ràng buộc cụ thể;
+            (5) Tương tác lặp để tinh chỉnh kết quả.
+          </div>
+        </article>
+
+        <article class="article-block reveal">
+          <div class="block-header">
+            <span class="block-num">4</span>
+            <h2>Phân tích và tự đánh giá</h2>
+          </div>
+          <ul>
+            <li><strong>Điểm làm tốt:</strong> Khung R-T-C-F-C giúp tư duy rõ ngay từ đầu điều mình thực sự cần học thay vì đặt câu hỏi mơ hồ, qua đó giảm đáng kể số lần phải hỏi lại.</li>
+            <li><strong>Bài học về bản chất công cụ:</strong> Chất lượng câu trả lời của AI phụ thuộc trực tiếp vào độ rõ ràng của ngữ cảnh và tiêu chí đầu ra mà người học cung cấp.</li>
+            <li><strong>Lưu ý tự kiểm soát:</strong> Dù Prompt cải tiến cho kết quả mạch lạc hơn, người học vẫn cần tự kiểm chứng lại các khái niệm và đối chiếu với giáo trình chính thức của môn học.</li>
+          </ul>
+        </article>
+
+        <nav class="pager" aria-label="Điều hướng giữa các bài tập">
+          <a class="pager-link" href="bai-2.html">
+            <span class="pager-label">← Bài trước</span>
+            <span class="pager-title">Bài 2: Tìm kiếm &amp; đánh giá thông tin</span>
+          </a>
+          <div class="pager-center">
+            <a class="btn btn-secondary btn-sm" href="../du-an.html">Tất cả dự án</a>
+          </div>
+          <a class="pager-link next" href="bai-4.html">
+            <span class="pager-label">Bài tiếp theo →</span>
+            <span class="pager-title">Bài 4: Hợp tác trực tuyến dự án nhóm</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Lên đầu trang" title="Lên đầu trang">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Digital Portfolio – Nguyễn Thế Thiện Nhân</strong> (MSSV: 26000921) • Trường Đại học Khoa học Tự nhiên</div>
+      <div class="footer-links">
+        <a href="../index.html">Giới thiệu</a>
+        <a href="../du-an.html">Dự án</a>
+        <a href="../tong-ket.html">Tổng kết</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

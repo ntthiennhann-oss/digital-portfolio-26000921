@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 1: Tệp tin và thư mục | Digital Portfolio – Nguyễn Thế Thiện Nhân</title>
+  <meta name="description" content="Bài 1 (Mục 1.4): Thiết kế cấu trúc thư mục 4 cấp tối ưu và bộ quy tắc đặt tên tệp tin chuẩn hóa, kèm cây thư mục tương tác.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#noi-dung-chinh">Bỏ qua đến nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html" aria-label="Trang chủ Digital Portfolio Nguyễn Thế Thiện Nhân">
+        <span class="brand-mark" aria-hidden="true">TN</span>
+        <span class="brand-meta">
+          <span>Nguyễn Thế Thiện Nhân</span>
+          <span class="brand-sub">MSSV: 26000921 • ĐH Khoa học Tự nhiên</span>
+        </span>
+      </a>
+
+      <nav aria-label="Điều hướng chính">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Giới thiệu</a></li>
+          <li><a href="../du-an.html" class="active" aria-current="page">Dự án</a></li>
+          <li><a href="../tong-ket.html">Tổng kết</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Chuyển chế độ sáng tối"></button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="nav-links">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="noi-dung-chinh">
+    <section class="hero">
+      <div class="container hero-inner">
+        <nav class="breadcrumb" aria-label="Đường dẫn trang">
+          <a href="../index.html">Giới thiệu</a>
+          <span aria-hidden="true">›</span>
+          <a href="../du-an.html">Dự án</a>
+          <span aria-hidden="true">›</span>
+          <span>Bài 1</span>
+        </nav>
+        <span class="eyebrow">Bài 1 • Mục 1.4: Thao tác cơ bản với tệp tin và thư mục</span>
+        <h1>Máy tính và các thiết bị ngoại vi</h1>
+        <p class="hero-lead">
+          Xây dựng hệ thống phân cấp thư mục 4 cấp khoa học và bộ quy tắc đặt tên tệp tin (Naming Convention) chuẩn hóa cho dữ liệu học tập đại học.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container article-stack">
+        <article class="article-block reveal">
+          <div class="block-header">
+            <span class="block-num">1</span>
+            <h2>Mục tiêu</h2>
+          </div>
+          <ul>
+            <li>Thiết kế cấu trúc thư mục phân cấp tối ưu cho học tập đại học, giúp rút ngắn thao tác tìm kiếm và hạn chế thất lạc tài liệu.</li>
+            <li>Thiết lập và áp dụng nhất quán bộ quy tắc đặt tên tệp tin (Naming Convention) chuẩn hóa, tương thích tốt giữa Windows, macOS và các dịch vụ lưu trữ đám mây.</li>
+          </ul>
+        </article>
+
+        <article class="article-block reveal">
+          <div class="block-header">
+            <span class="block-num">2</span>
+            <h2>Quá trình thực hiện</h2>
+          </div>
+          <ol>
+            <li><strong>Rà soát và dọn dẹp hiện trạng:</strong> Phân loại các tệp tin lộn xộn trước đây trong <em>Desktop</em> và <em>Downloads</em> vốn đặt tên tự phát, không thống nhất phiên bản.</li>
+            <li><strong>Thiết kế cây thư mục 4 cấp:</strong> Tổ chức theo logic <code>Năm học → Học kỳ → Mã môn &amp; Tên môn → Nhóm tài liệu chức năng</code> (Đề cương, Bài giảng, Bài tập cá nhân, Dự án nhóm, Tài liệu tham khảo).</li>
+            <li><strong>Chuẩn hóa quy tắc đặt tên tệp:</strong> Sử dụng công thức cố định <code>[YYYYMMDD]_[MaMon]_[LoaiNoiDung]_[TenNganGon]_[PhienBan].[duoi_tep]</code>, viết tiếng Việt không dấu, không khoảng trắng, không ký tự đặc biệt.</li>
+            <li><strong>Khởi tạo cấu trúc thực tế:</strong> Tạo đầy đủ cây thư mục <code>DaiHoc_HocTap</code> trên máy tính và định hướng đồng bộ lên Google Drive để dự phòng dữ liệu.</li>
+          </ol>
+        </article>
+
+        <article class="article-block reveal">
+          <div class="block-header">
+            <span class="block-num">3</span>
+            <h2>Sản phẩm và minh chứng</h2>
+          </div>
+
+          <div class="interactive-panel" id="interactive-folder-tree">
+            <div class="panel-toolbar">
+              <h3>Cây thư mục tương tác (Bấm để đóng/mở nhánh và xem quy tắc)</h3>
+              <div class="toolbar-btns">
+                <button type="button" class="btn btn-secondary btn-sm" id="tree-expand-all">Mở rộng tất cả</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="tree-collapse-all">Thu gọn tất cả</button>
+              </div>
+            </div>
+
+            <div class="tree-layout">
+              <div class="folder-tree" role="tree" aria-label="Cây thư mục DaiHoc_HocTap">
+                <ul>
+                  <li class="tree-item has-children" data-keep-open="true">
+                    <button type="button" class="tree-row selected" aria-expanded="true"
+                      data-path="DaiHoc_HocTap/"
+                      data-desc="Thư mục gốc chứa toàn bộ dữ liệu học tập bậc đại học, đặt tên không dấu và nối bằng dấu gạch dưới để tránh lỗi đường dẫn."
+                      data-example="DaiHoc_HocTap/">
+                      <span class="tree-caret" aria-hidden="true">▾</span> 📁 DaiHoc_HocTap/
+                    </button>
+                    <ul>
+                      <li class="tree-item has-children">
+                        <button type="button" class="tree-row" aria-expanded="true"
+                          data-path="DaiHoc_HocTap/00_HoSo_CaNhan/"
+                          data-desc="Nhóm mã 00 luôn nằm trên cùng, lưu trữ hồ sơ cá nhân quan trọng dùng xuyên suốt nhiều năm học."
+                          data-example="00_HoSo_CaNhan/CV_Portfolio/">
+                          <span class="tree-caret" aria-hidden="true">▾</span> 📁 00_HoSo_CaNhan/
+                        </button>
+                        <ul>
+                          <li class="tree-item">
+                            <button type="button" class="tree-row"
+                              data-path="00_HoSo_CaNhan/CV_Portfolio/"
+                              data-desc="Chứa sơ yếu lý lịch (CV) và các bản lưu trữ Digital Portfolio cá nhân."
+                              data-example="20261224_26000921_NguyenTheThienNhan_Portfolio_FINAL.pdf">
+                              <span class="tree-caret" aria-hidden="true"></span> 📁 CV_Portfolio/
+                            </button>
+                          </li>
+                          <li class="tree-item">
+                            <button type="button" class="tree-row"
+                              data-path="00_HoSo_CaNhan/ChungChi_GiayTo/"
+                              data-desc="Lưu bản scan giấy tờ học tập, chứng chỉ ngoại ngữ, tin học và giấy xác nhận."
+                              data-example="20260910_ChungChi_TiengAnh_B2.pdf">
+                              <span class="tree-caret" aria-hidden="true"></span> 📁 ChungChi_GiayTo/
+                            </button>
+                          </li>
+                        </ul>
+                      </li>
+
+                      <li class="tree-item has-children">
+                        <button type="button" class="tree-row" aria-expanded="true"
+                          data-path="DaiHoc_HocTap/01_NamHoc_2025-2026/"
+                          data-desc="Phân cấp theo năm học đánh số tăng dần (01, 02, 03, 04) giúp sắp xếp tuyến tính theo thời gian."
+                          data-example="01_NamHoc_2025-2026/HK1/">
+                          <span class="tree-caret" aria-hidden="true">▾</span> 📁 01_NamHoc_2025-2026/
+                        </button>
+                        <ul>
+                          <li class="tree-item has-children">
+                            <button type="button" class="tree-row" aria-expanded="true"
+                              data-path="01_NamHoc_2025-2026/HK1/"
+                              data-desc="Học kỳ 1 chứa từng thư mục riêng theo mã môn và tên rút gọn của mỗi học phần."
+                              data-example="CNS101_NhapMonCongNgheSo_AI/">
+                              <span class="tree-caret" aria-hidden="true">▾</span> 📁 HK1/
+                            </button>
+                            <ul>
+                              <li class="tree-item has-children">
+                                <button type="button" class="tree-row" aria-expanded="true"
+                                  data-path="HK1/CNS101_NhapMonCongNgheSo_AI/"
+                                  data-desc="Thư mục học phần Nhập môn Công nghệ số và Ứng dụng AI, chia 5 thư mục chức năng chuẩn."
+                                  data-example="01_DeCuong_LichHoc/ → 05_TaiLieu_ThamKhao/">
+                                  <span class="tree-caret" aria-hidden="true">▾</span> 📁 CNS101_NhapMonCongNgheSo_AI/
+                                </button>
+                                <ul>
+                                  <li class="tree-item">
+                                    <button type="button" class="tree-row"
+                                      data-path="CNS101/01_DeCuong_LichHoc/"
+                                      data-desc="Lưu đề cương chi tiết, lịch thi và rubric đánh giá của học phần."
+                                      data-example="20260905_CNS101_DeCuong_MonHoc_v1.0.pdf">
+                                      <span class="tree-caret" aria-hidden="true"></span> 📁 01_DeCuong_LichHoc/
+                                    </button>
+                                  </li>
+                                  <li class="tree-item">
+                                    <button type="button" class="tree-row"
+                                      data-path="CNS101/02_Slide_BaiGiang/"
+                                      data-desc="Lưu slide bài giảng từ giảng viên và ghi chú theo từng chương."
+                                      data-example="20260912_CNS101_Slide_Chuong01_MayTinh.pdf">
+                                      <span class="tree-caret" aria-hidden="true"></span> 📁 02_Slide_BaiGiang/
+                                    </button>
+                                  </li>
+                                  <li class="tree-item has-children">
+                                    <button type="button" class="tree-row" aria-expanded="true"
+                                      data-path="CNS101/03_BaiTap_CaNhan/"
+                                      data-desc="Lưu toàn bộ 6 bài tập thành phần và sản phẩm dự án Portfolio cá nhân theo chuẩn đặt tên ISO."
+                                      data-example="20261115_CNS101_BT01_CauTrucThuMuc_FINAL.pdf">
+                                      <span class="tree-caret" aria-hidden="true">▾</span> 📁 03_BaiTap_CaNhan/
+                                    </button>
+                                    <ul>
+                                      <li class="tree-item">
+                                        <button type="button" class="tree-row"
+                                          data-path="20261115_CNS101_BT01_CauTrucThuMuc_FINAL.pdf"
+                                          data-desc="Tệp mẫu áp dụng đầy đủ 5 thành phần: Ngày ISO (20261115), Mã môn (CNS101), Loại (BT01), Tên gọn và Phiên bản (FINAL)."
+                                          data-example="20261115_CNS101_BT01_CauTrucThuMuc_FINAL.pdf">
+                                          <span class="tree-caret" aria-hidden="true"></span> 📄 20261115_CNS101_BT01_CauTrucThuMuc_FINAL.pdf
+                                        </button>
+                                      </li>
+                                      <li class="tree-item">
+                                        <button type="button" class="tree-row"
+                                          data-path="20261224_26000921_NguyenTheThienNhan_Portfolio_FINAL.pdf"
+                                          data-desc="Bản PDF lưu trữ hồ sơ dự án cá nhân gắn rõ ngày hoàn thiện, MSSV và họ tên không dấu."
+                                          data-example="20261224_26000921_NguyenTheThienNhan_Portfolio_FINAL.pdf">
+                                          <span class="tree-caret" aria-hidden="true"></span> 📄 20261224_26000921_NguyenTheThienNhan_Portfolio_FINAL.pdf
+                                        </button>
+                                      </li>
+                                    </ul>
+                                  </li>
+                                  <li class="tree-item">
+                                    <button type="button" class="tree-row"
+                                      data-path="CNS101/04_DuAn_Nhom/"
+                                      data-desc="Lưu tài liệu biên bản họp, phân công và slide dùng chung với nhóm."
+                                      data-example="20261206_CNS101_DA_ThuyetTrinhAI_v2.0.pptx">
+                                      <span class="tree-caret" aria-hidden="true"></span> 📁 04_DuAn_Nhom/
+                                    </button>
+                                  </li>
+                                  <li class="tree-item">
+                                    <button type="button" class="tree-row"
+                                      data-path="CNS101/05_TaiLieu_ThamKhao/"
+                                      data-desc="Lưu giáo trình, bài báo khoa học và báo cáo học thuật uy tín đã thẩm định."
+                                      data-example="2023_UNESCO_Guidance_GenerativeAI_Education.pdf">
+                                      <span class="tree-caret" aria-hidden="true"></span> 📁 05_TaiLieu_ThamKhao/
+                                    </button>
+                                  </li>
+                                </ul>
+                              </li>
+                            </ul>
+                          </li>
+                          <li class="tree-item">
+                            <button type="button" class="tree-row"
+                              data-path="01_NamHoc_2025-2026/HK2/"
+                              data-desc="Sẵn sàng cho các học phần ở Học kỳ 2 theo cùng cấu trúc phân cấp."
+                              data-example="01_NamHoc_2025-2026/HK2/">
+                              <span class="tree-caret" aria-hidden="true"></span> 📁 HK2/
+                            </button>
+                          </li>
+                        </ul>
+                      </li>
+
+                      <li class="tree-item">
+                        <button type="button" class="tree-row"
+                          data-path="DaiHoc_HocTap/99_LuuTru_Archive/"
+                          data-desc="Nhóm mã 99 nằm cuối cùng, dùng để lưu trữ các tài liệu cũ ít sử dụng nhưng chưa muốn xóa vĩnh viễn."
+                          data-example="99_LuuTru_Archive/">
+                          <span class="tree-caret" aria-hidden="true"></span> 📁 99_LuuTru_Archive/
+                        </button>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+
+              <aside class="tree-inspector" aria-live="polite">
+                <div class="section-kicker">Chi tiết mục đang chọn</div>
+                <h4 id="tree-info-title">DaiHoc_HocTap/</h4>
+                <p id="tree-info-desc">Thư mục gốc chứa toàn bộ dữ liệu học tập bậc đại học, đặt tên không dấu và nối bằng dấu gạch dưới để tránh lỗi đường dẫn.</p>
+                <p id="tree-info-example"><strong>Ví dụ quy tắc áp dụng:</strong> <code>DaiHoc_HocTap/</code></p>
+              </aside>
+            </div>
+          </div>
+
+          <figure class="evidence-figure">
+            <img src="../assets/bai1-bang-quy-tac-dat-ten.png" data-lightbox alt="Bảng bộ quy tắc đặt tên tệp tin chuẩn hóa gồm 5 thành phần: Ngày tháng YYYYMMDD, Mã môn học, Loại nội dung, Tên tệp không dấu và Phiên bản">
+            <figcaption>Hình 1.1: Bộ quy tắc đặt tên tệp tin (Naming Convention) chuẩn hóa — bấm vào ảnh để phóng to.</figcaption>
+          </figure>
+        </article>
+
+        <article class="article-block reveal">
+          <div class="block-header">
+            <span class="block-num">4</span>
+            <h2>Phân tích và tự đánh giá</h2>
+          </div>
+          <ul>
+            <li><strong>Điểm làm tốt:</strong> Sử dụng tiền tố số (<code>00</code>, <code>01</code>… <code>99</code>) và định dạng ngày ISO <code>YYYYMMDD</code> giúp hệ điều hành luôn tự sắp xếp thư mục theo đúng thứ tự ưu tiên và trình tự thời gian mà không bị đảo lộn khi chuyển máy.</li>
+            <li><strong>Lợi ích kỹ thuật:</strong> Quy ước không dấu tiếng Việt, không khoảng trắng và tránh ký tự đặc biệt (<code>/</code>, <code>!</code>, <code>?</code>) giúp hạn chế lỗi mã hóa tên tệp khi tải lên cổng nộp bài trực tuyến hoặc đồng bộ đám mây.</li>
+            <li><strong>Điểm cần duy trì &amp; cải thiện:</strong> Cần hình thành thói quen đặt tên chuẩn ngay tại thời điểm tạo/tải tệp thay vì để dồn vào cuối kỳ, đồng thời duy trì sao lưu định kỳ lên đám mây song song với lưu trữ cục bộ.</li>
+          </ul>
+        </article>
+
+        <nav class="pager" aria-label="Điều hướng giữa các bài tập">
+          <a class="pager-link" href="../du-an.html">
+            <span class="pager-label">← Quay lại</span>
+            <span class="pager-title">Danh sách 6 Dự án</span>
+          </a>
+          <div class="pager-center">
+            <a class="btn btn-secondary btn-sm" href="../du-an.html">Tất cả dự án</a>
+          </div>
+          <a class="pager-link next" href="bai-2.html">
+            <span class="pager-label">Bài tiếp theo →</span>
+            <span class="pager-title">Bài 2: Tìm kiếm &amp; đánh giá thông tin</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Lên đầu trang" title="Lên đầu trang">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Digital Portfolio – Nguyễn Thế Thiện Nhân</strong> (MSSV: 26000921) • Trường Đại học Khoa học Tự nhiên</div>
+      <div class="footer-links">
+        <a href="../index.html">Giới thiệu</a>
+        <a href="../du-an.html">Dự án</a>
+        <a href="../tong-ket.html">Tổng kết</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
