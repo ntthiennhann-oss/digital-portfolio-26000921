@@ -14,8 +14,8 @@
       --surface-solid: #ffffff;
       --surface-soft: #eef2ff;
       --text: #0f172a;
-      --text-muted: #475569;
-      --border: rgba(15, 23, 42, 0.1);
+      --text-muted: #334155;
+      --border: rgba(15, 23, 42, 0.12);
       --primary: #4f46e5;
       --primary-hover: #4338ca;
       --secondary: #0ea5e9;
@@ -34,8 +34,8 @@
       --surface-solid: #111827;
       --surface-soft: rgba(79, 70, 229, 0.16);
       --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.18);
+      --text-muted: #cbd5e1;
+      --border: rgba(148, 163, 184, 0.22);
       --primary: #818cf8;
       --primary-hover: #6366f1;
       --secondary: #38bdf8;
@@ -308,6 +308,31 @@
       border-radius: 14px;
       padding: 14px;
       text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .stat-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.12);
+    }
+
+    .stat-note {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .chip-link {
+      color: inherit;
+      text-decoration: none;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .chip-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
     .stat-num {
@@ -347,25 +372,42 @@
       background: linear-gradient(135deg, var(--primary), var(--accent));
     }
 
-    /* Project Sub-navigation */
+    /* Project Sub-navigation (single horizontal row) */
     .project-pills {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       gap: 8px;
       margin-bottom: 20px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
     }
 
     .proj-tab {
       border: 1px solid var(--border);
       background: var(--surface-solid);
       color: var(--text-muted);
-      padding: 9px 15px;
+      padding: 8px 13px;
       border-radius: 12px;
       font-family: inherit;
       font-weight: 600;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
       transition: all 0.2s ease;
+    }
+
+    .task-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
     }
 
     .proj-tab:hover {
@@ -487,7 +529,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       background: var(--surface-solid);
     }
 
@@ -736,35 +778,165 @@
 
     .evidence-fig figcaption {
       margin-top: 8px;
-      font-size: 0.82rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
-    /* Progress Bars (Reflection) */
+    .evidence-fig img {
+      cursor: zoom-in;
+    }
+
+    /* Qualitative Skill Progression (Trang 3) */
     .skill-row {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 12px;
     }
 
     .skill-head {
       display: flex;
       justify-content: space-between;
-      font-size: 0.88rem;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .skill-progress {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .skill-after {
+      color: var(--primary);
       font-weight: 600;
-      margin-bottom: 5px;
     }
 
-    .bar-track {
-      height: 10px;
-      background: rgba(148, 163, 184, 0.22);
-      border-radius: 999px;
-      overflow: hidden;
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 22, 0.9);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
     }
 
-    .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-inner {
+      max-width: min(94vw, 1140px);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 78vh;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .lightbox-open-raw {
+      color: #7dd3fc;
+      text-decoration: underline;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .lightbox-close:hover {
+      background: var(--primary);
+    }
+
+    /* Floating Back-to-Top Button */
+    .back-to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--primary);
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.32);
+      display: grid;
+      place-items: center;
+      z-index: 900;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-2px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
 
     /* Footer */
@@ -790,7 +962,7 @@
         background: #ffffff !important;
         color: #000000 !important;
       }
-      .topbar, .project-pills, .kanban-controls, .no-print {
+      .topbar, .project-pills, .kanban-controls, .task-pager, .back-to-top, .lightbox, .no-print {
         display: none !important;
       }
       .page-section, .task-card.hidden-task, .ethics-body, .tree-children.collapsed {
@@ -846,13 +1018,13 @@
             <span class="pill">Hồ sơ Năng lực Số &amp; Ứng dụng AI</span>
             <h1>Xin chào, tôi là Nguyễn Thế Thiện Nhân</h1>
             <p class="muted">
-              Sinh viên ngành <strong>[Tên ngành học của bạn]</strong> - <strong>Trường Đại học Khoa học Tự nhiên</strong>.
+              Sinh viên ngành <strong>Công nghệ bán dẫn</strong> – <strong>Trường Đại học Khoa học Tự nhiên (ĐHQGHN)</strong>.
               Đam mê công nghệ số, tư duy giải quyết vấn đề và ứng dụng Trí tuệ nhân tạo có trách nhiệm vào học tập, nghiên cứu.
             </p>
             <div class="meta-chips">
               <span class="chip">MSSV: 26000921</span>
-              <span class="chip">Lớp: [Tên lớp học phần]</span>
-              <span class="chip">Email: [email@domain.edu.vn]</span>
+              <span class="chip">Lớp: VNU1001</span>
+              <a class="chip chip-link" href="mailto:26000921@hus.edu.vn">Email: 26000921@hus.edu.vn</a>
               <span class="chip">Sở thích: Công nghệ, Thiết kế, Đọc sách</span>
             </div>
           </div>
@@ -871,14 +1043,17 @@
               <span class="stat-label">Toán tử học thuật</span>
             </div>
             <div class="stat-item">
-              <span class="stat-num">7</span>
+              <span class="stat-num">6</span>
               <span class="stat-label">Nguyên tắc AI Ethics</span>
             </div>
             <div class="stat-item">
-              <span class="stat-num">100%</span>
-              <span class="stat-label">Liêm chính học thuật</span>
+              <span class="stat-num">11</span>
+              <span class="stat-label">Ảnh &amp; minh chứng thật</span>
             </div>
           </div>
+          <p class="stat-note">
+            Mỗi bài tập đều kèm minh chứng thực tế từ File Explorer, UNESDOC, Gemini và Trello.
+          </p>
         </article>
 
         <article class="card col-6">
@@ -942,13 +1117,13 @@
                 <tr>
                   <td><strong>Bài 5 (Mục 5.4)</strong></td>
                   <td>Sáng tạo nội dung số với AI tạo sinh</td>
-                  <td>Quy trình phối hợp đa công cụ AI &amp; Infographic SVG hoàn thiện</td>
+                  <td>Infographic “5 Thói quen An toàn Số” &amp; quy trình AI</td>
                   <td><button class="icon-btn" onclick="openProjectTask('task5')">Xem bài 5</button></td>
                 </tr>
                 <tr>
                   <td><strong>Bài 6 (Mục 6.4)</strong></td>
                   <td>An toàn &amp; liêm chính học thuật số</td>
-                  <td>Bộ 7 nguyên tắc cá nhân về AI có trách nhiệm &amp; giải pháp</td>
+                  <td>Bộ 6 nguyên tắc cá nhân về AI có trách nhiệm &amp; sơ đồ</td>
                   <td><button class="icon-btn" onclick="openProjectTask('task6')">Xem bài 6</button></td>
                 </tr>
               </tbody>
@@ -963,14 +1138,14 @@
          TRANG 2: DỰ ÁN (6 BÀI TẬP THÀNH PHẦN)
          ================================================= -->
     <section id="page-projects" class="page-section">
-      <div class="project-pills">
-        <button class="proj-tab active" onclick="filterTasks('all', this)">Tất cả (6 bài)</button>
-        <button class="proj-tab" onclick="filterTasks('task1', this)">Bài 1: Quản lý tệp</button>
-        <button class="proj-tab" onclick="filterTasks('task2', this)">Bài 2: Tìm kiếm học thuật</button>
-        <button class="proj-tab" onclick="filterTasks('task3', this)">Bài 3: Prompt Engineering</button>
-        <button class="proj-tab" onclick="filterTasks('task4', this)">Bài 4: Hợp tác trực tuyến</button>
+      <div class="project-pills" role="tablist" aria-label="Chọn bài tập">
+        <button class="proj-tab" onclick="filterTasks('all', this)">Tất cả (6 bài)</button>
+        <button class="proj-tab active" onclick="filterTasks('task1', this)">Bài 1: Quản lý tệp</button>
+        <button class="proj-tab" onclick="filterTasks('task2', this)">Bài 2: Tìm kiếm</button>
+        <button class="proj-tab" onclick="filterTasks('task3', this)">Bài 3: Prompt AI</button>
+        <button class="proj-tab" onclick="filterTasks('task4', this)">Bài 4: Hợp tác</button>
         <button class="proj-tab" onclick="filterTasks('task5', this)">Bài 5: Sáng tạo AI</button>
-        <button class="proj-tab" onclick="filterTasks('task6', this)">Bài 6: AI có trách nhiệm</button>
+        <button class="proj-tab" onclick="filterTasks('task6', this)">Bài 6: Đạo đức AI</button>
       </div>
 
       <!-- BÀI 1 -->
@@ -1068,10 +1243,15 @@
             <figcaption>Hình 1.3: Bộ quy tắc đặt tên tệp tin chuẩn hóa (Naming Convention) — bấm vào ảnh để mở toàn màn hình.</figcaption>
           </figure>
         </div>
+
+        <div class="task-pager">
+          <button class="icon-btn" onclick="switchPage('intro', document.querySelectorAll('.nav-btn')[0])">← Trang Giới thiệu</button>
+          <button class="icon-btn btn-primary" onclick="openProjectTask('task2')">Bài 2: Tìm kiếm học thuật →</button>
+        </div>
       </article>
 
       <!-- BÀI 2 -->
-      <article id="task2" class="card task-card">
+      <article id="task2" class="card task-card hidden-task">
         <div class="task-header">
           <div>
             <span class="pill">Bài 2 – Mục 2.4 | Khai thác dữ liệu và thông tin</span>
@@ -1187,10 +1367,15 @@
             <figcaption>Hình 2.2: Bảng tổng hợp chấm điểm đánh giá nguồn tin theo tiêu chuẩn CRAAP Test.</figcaption>
           </figure>
         </div>
+
+        <div class="task-pager">
+          <button class="icon-btn" onclick="openProjectTask('task1')">← Bài 1: Quản lý tệp</button>
+          <button class="icon-btn btn-primary" onclick="openProjectTask('task3')">Bài 3: Prompt AI →</button>
+        </div>
       </article>
 
       <!-- BÀI 3 -->
-      <article id="task3" class="card task-card">
+      <article id="task3" class="card task-card hidden-task">
         <div class="task-header">
           <div>
             <span class="pill">Bài 3 – Mục 3.4 | Tổng quan về Trí tuệ nhân tạo</span>
@@ -1251,10 +1436,15 @@
             <figcaption>Hình 3.2: Kết quả thực tế trên Gemini với Prompt 2 (R-C-T-C-F) — bảng 4 cột &amp; 3 câu trắc nghiệm.</figcaption>
           </figure>
         </div>
+
+        <div class="task-pager">
+          <button class="icon-btn" onclick="openProjectTask('task2')">← Bài 2: Tìm kiếm học thuật</button>
+          <button class="icon-btn btn-primary" onclick="openProjectTask('task4')">Bài 4: Hợp tác trực tuyến →</button>
+        </div>
       </article>
 
       <!-- BÀI 4 -->
-      <article id="task4" class="card task-card">
+      <article id="task4" class="card task-card hidden-task">
         <div class="task-header">
           <div>
             <span class="pill">Bài 4 – Mục 4.4 | Giao tiếp và hợp tác trong môi trường số</span>
@@ -1337,10 +1527,15 @@
             <figcaption>Hình 4.2: Bảng phân công nhiệm vụ, công cụ phối hợp và tiến độ thực hiện nhóm.</figcaption>
           </figure>
         </div>
+
+        <div class="task-pager">
+          <button class="icon-btn" onclick="openProjectTask('task3')">← Bài 3: Prompt AI</button>
+          <button class="icon-btn btn-primary" onclick="openProjectTask('task5')">Bài 5: Sáng tạo AI →</button>
+        </div>
       </article>
 
       <!-- BÀI 5 -->
-      <article id="task5" class="card task-card">
+      <article id="task5" class="card task-card hidden-task">
         <div class="task-header">
           <div>
             <span class="pill">Bài 5 – Mục 5.4 | Sáng tạo nội dung số</span>
@@ -1423,50 +1618,55 @@
           <li><strong>Giá trị gia tăng từ con người:</strong> Không sử dụng nguyên bản sản phẩm thô từ AI; trực tiếp kiểm tra lỗi chính tả tiếng Việt trên hình ảnh, điều chỉnh độ tương phản màu sắc cho dễ đọc và đối chiếu số liệu từ nguồn báo cáo chính thống.</li>
           <li><strong>Đánh giá công cụ:</strong> AI giúp tăng tốc đáng kể khâu phác thảo ý tưởng và dựng nguyên mẫu, giúp sinh viên tập trung vào chiều sâu nội dung và thông điệp truyền thông.</li>
         </ul>
+
+        <div class="task-pager">
+          <button class="icon-btn" onclick="openProjectTask('task4')">← Bài 4: Hợp tác trực tuyến</button>
+          <button class="icon-btn btn-primary" onclick="openProjectTask('task6')">Bài 6: Đạo đức AI →</button>
+        </div>
       </article>
 
       <!-- BÀI 6 -->
-      <article id="task6" class="card task-card">
+      <article id="task6" class="card task-card hidden-task">
         <div class="task-header">
           <div>
             <span class="pill">Bài 6 – Mục 6.4 | An toàn và liêm chính học thuật</span>
-            <h2>Bộ 7 Nguyên tắc Cá nhân về Sử dụng AI Có Trách nhiệm</h2>
+            <h2>Bộ 6 Nguyên tắc Cá nhân về Sử dụng AI Có Trách nhiệm</h2>
           </div>
           <span class="score-badge">Chuẩn Mức 4: Phản biện &amp; Giải pháp</span>
         </div>
 
         <p class="muted">
-          <em>Bấm vào từng nguyên tắc để xem phân tích thách thức đạo đức và giải pháp hành động cụ thể gắn với quy định liêm chính học thuật:</em>
+          <em>Xây dựng dựa trên Hướng dẫn về AI tạo sinh trong giáo dục của UNESCO (2023), chuẩn trích dẫn APA 7th và quy chế liêm chính học thuật của Trường ĐH Khoa học Tự nhiên (ĐHQGHN). Bấm vào từng mục để mở (mỗi lần chỉ hiển thị duy nhất 1 mục):</em>
         </p>
 
         <div class="ethics-grid">
           <div class="ethics-item open">
             <button class="ethics-head" onclick="toggleEthics(this)">
-              <span>1. Minh bạch &amp; Khai báo vai trò AI</span><span>−</span>
+              <span>1. Làm chủ tư duy độc lập (Human-in-the-loop)</span><span>−</span>
             </button>
             <div class="ethics-body">
-              <strong>Thách thức:</strong> Che giấu việc dùng AI làm sai lệch đánh giá năng lực thật.<br />
-              <strong>Giải pháp:</strong> Luôn đính kèm mục "Tuyên bố sử dụng AI" cuối bài tập (ghi rõ công cụ, mục đích gợi ý/sửa lỗi ngữ pháp) đúng chuẩn trích dẫn APA/IEEE.
+              <strong>Thách thức:</strong> Lạm dụng AI làm suy giảm năng lực tự giải quyết vấn đề và viết học thuật.<br />
+              <strong>Giải pháp:</strong> Luôn tự phác thảo khung tư duy 15 phút trước khi hỏi AI; sử dụng AI theo vai trò gia sư đặt câu hỏi gợi mở (Socratic Tutor) và tự chịu trách nhiệm với mọi lập luận cuối cùng.
             </div>
           </div>
 
           <div class="ethics-item">
             <button class="ethics-head" onclick="toggleEthics(this)">
-              <span>2. Không đạo văn &amp; Giữ quyền tác giả</span><span>+</span>
+              <span>2. Minh bạch &amp; Khai báo vai trò AI</span><span>+</span>
             </button>
             <div class="ethics-body">
-              <strong>Thách thức:</strong> Sao chép nguyên văn câu trả lời của AI là vi phạm liêm chính học thuật.<br />
-              <strong>Giải pháp:</strong> Chỉ dùng AI để lập dàn ý, phản biện luận điểm; tự diễn đạt lại bằng ngôn ngữ, lập luận và dẫn chứng nghiên cứu của chính mình.
+              <strong>Thách thức:</strong> Che giấu việc dùng AI làm sai lệch đánh giá năng lực thật và trái tinh thần liêm chính học thuật.<br />
+              <strong>Giải pháp:</strong> Đính kèm mục “Tuyên bố sử dụng AI” cuối bài tập (ghi rõ công cụ, mục đích gợi ý/biên tập/minh họa) theo chuẩn APA 7th và quy định của từng học phần.
             </div>
           </div>
 
           <div class="ethics-item">
             <button class="ethics-head" onclick="toggleEthics(this)">
-              <span>3. Luôn kiểm chứng nguồn (Chống ảo giác AI)</span><span>+</span>
+              <span>3. Kiểm chứng 100% nguồn &amp; dữ kiện (Chống ảo giác AI)</span><span>+</span>
             </button>
             <div class="ethics-body">
-              <strong>Thách thức:</strong> AI có thể bịa đặt tài liệu tham khảo hoặc số liệu sai (Hallucination).<br />
-              <strong>Giải pháp:</strong> Áp dụng quy tắc đối chiếu chéo tối thiểu 2 nguồn uy tín (Google Scholar, giáo trình, trang .edu/.gov) trước khi trích dẫn.
+              <strong>Thách thức:</strong> AI có thể bịa đặt tài liệu tham khảo, đường link DOI hoặc số liệu sai (Hallucination).<br />
+              <strong>Giải pháp:</strong> Đối chiếu chéo tối thiểu 2 nguồn uy tín (Google Scholar, giáo trình, trang <code>.edu</code>/<code>.gov</code>/UNESCO) trước khi đưa vào bài viết hoặc trích dẫn.
             </div>
           </div>
 
@@ -1475,38 +1675,28 @@
               <span>4. Bảo vệ dữ liệu cá nhân &amp; Quyền riêng tư</span><span>+</span>
             </button>
             <div class="ethics-body">
-              <strong>Thách thức:</strong> Dữ liệu nhập vào chatbot công cộng có nguy cơ bị lưu trữ huấn luyện mô hình.<br />
-              <strong>Giải pháp:</strong> Tuyệt đối không tải CCCD, mật khẩu, điểm số nội bộ hay dữ liệu nhạy cảm của người khác lên công cụ AI; ẩn danh thông tin trước khi phân tích.
+              <strong>Thách thức:</strong> Dữ liệu nhập vào chatbot công cộng có nguy cơ bị lưu trữ hoặc rò rỉ thông tin nhạy cảm.<br />
+              <strong>Giải pháp:</strong> Tuyệt đối không tải CCCD, mật khẩu, bảng điểm nội bộ hay thông tin riêng tư của người khác lên AI công cộng; ẩn danh hóa dữ liệu trước khi phân tích.
             </div>
           </div>
 
           <div class="ethics-item">
             <button class="ethics-head" onclick="toggleEthics(this)">
-              <span>5. Nhận diện &amp; Giảm thiểu thiên kiến (Bias)</span><span>+</span>
+              <span>5. Tôn trọng bản quyền &amp; Quyền tác giả (Không đạo văn)</span><span>+</span>
             </button>
             <div class="ethics-body">
-              <strong>Thách thức:</strong> Mô hình AI có thể mang định kiến văn hóa, giới tính từ dữ liệu huấn luyện.<br />
-              <strong>Giải pháp:</strong> Yêu cầu AI trình bày đa góc nhìn, chủ động đặt câu hỏi phản biện và kiểm tra tính khách quan của lập luận.
+              <strong>Thách thức:</strong> Sao chép nguyên văn câu trả lời của AI hoặc dùng tài nguyên không rõ bản quyền vi phạm quy chế đào tạo.<br />
+              <strong>Giải pháp:</strong> Chỉ dùng AI lập dàn ý và phản biện; tự diễn đạt lại bằng ngôn ngữ của mình, trích dẫn đầy đủ nguồn gốc và ưu tiên công cụ AI có dữ liệu cấp phép hợp pháp.
             </div>
           </div>
 
           <div class="ethics-item">
             <button class="ethics-head" onclick="toggleEthics(this)">
-              <span>6. Bảo vệ tư duy độc lập &amp; Không lệ thuộc</span><span>+</span>
+              <span>6. Nhận diện &amp; Giảm thiểu thiên kiến (Bias)</span><span>+</span>
             </button>
             <div class="ethics-body">
-              <strong>Thách thức:</strong> Lạm dụng AI làm suy giảm năng lực tự giải quyết vấn đề và viết học thuật.<br />
-              <strong>Giải pháp:</strong> Luôn tự phác thảo khung tư duy 15 phút trước khi hỏi AI; sử dụng AI theo vai trò gia sư đặt câu hỏi gợi mở (Socratic Tutor).
-            </div>
-          </div>
-
-          <div class="ethics-item">
-            <button class="ethics-head" onclick="toggleEthics(this)">
-              <span>7. Tuân thủ quy định môn học &amp; Bản quyền sở hữu trí tuệ</span><span>+</span>
-            </button>
-            <div class="ethics-body">
-              <strong>Thách thức:</strong> Mỗi học phần và kỳ thi có mức độ cho phép sử dụng AI khác nhau; hình ảnh AI tạo sinh tiềm ẩn tranh chấp bản quyền.<br />
-              <strong>Giải pháp:</strong> Đọc kỹ đề cương môn học và trao đổi với giảng viên trước khi sử dụng; ưu tiên công cụ AI có nguồn dữ liệu cấp phép hợp pháp và ghi rõ nguồn ảnh minh họa.
+              <strong>Thách thức:</strong> Mô hình AI có thể mang định kiến văn hóa, giới tính hoặc thông tin lỗi thời từ dữ liệu huấn luyện.<br />
+              <strong>Giải pháp:</strong> Yêu cầu AI trình bày đa góc nhìn, chủ động đọc phản biện và kiểm tra tính khách quan, cập nhật của mọi luận điểm trước khi sử dụng.
             </div>
           </div>
         </div>
@@ -1516,8 +1706,13 @@
             <a href="https://ntthiennhann-oss.github.io/digital-portfolio-26000921/assets/bai6-nguyen-tac-ai.jpg" target="_blank" rel="noopener noreferrer">
               <img src="https://ntthiennhann-oss.github.io/digital-portfolio-26000921/assets/bai6-nguyen-tac-ai.jpg" alt="Sơ đồ Sử dụng AI Có Trách nhiệm trong Học tập gồm Ma trận Đèn giao thông 3 màu Xanh Vàng Đỏ và 6 Nguyên tắc Liêm chính Học thuật" loading="lazy" />
             </a>
-            <figcaption>Hình 6.1: Sơ đồ Ma trận Đèn giao thông &amp; Nguyên tắc Liêm chính Học thuật khi sử dụng AI.</figcaption>
+            <figcaption>Hình 6.1: Sơ đồ Ma trận Đèn giao thông &amp; 6 Nguyên tắc Liêm chính Học thuật khi sử dụng AI.</figcaption>
           </figure>
+        </div>
+
+        <div class="task-pager">
+          <button class="icon-btn" onclick="openProjectTask('task5')">← Bài 5: Sáng tạo AI</button>
+          <button class="icon-btn btn-primary" onclick="switchPage('summary', document.querySelectorAll('.nav-btn')[2])">Trang 3: Tổng kết →</button>
         </div>
       </article>
     </section>
@@ -1540,28 +1735,28 @@
         </article>
 
         <article class="card col-5">
-          <span class="pill">Tự đánh giá tiến bộ</span>
-          <h2>Biểu đồ năng lực số đạt được</h2>
+          <span class="pill">Tự đánh giá cá nhân</span>
+          <h2>Tiến bộ Trước → Sau môn học</h2>
 
           <div class="skill-row">
-            <div class="skill-head"><span>Tổ chức dữ liệu &amp; Quản lý tệp</span><span>95%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width: 95%;"></div></div>
+            <div class="skill-head"><span>Tổ chức dữ liệu &amp; Quản lý tệp</span></div>
+            <div class="skill-progress"><span>Lưu tự phát</span> → <span class="skill-after">Cây 3 tầng &amp; chuẩn ISO (Bài 1)</span></div>
           </div>
           <div class="skill-row">
-            <div class="skill-head"><span>Tìm kiếm học thuật &amp; CRAAP</span><span>90%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width: 90%;"></div></div>
+            <div class="skill-head"><span>Tìm kiếm học thuật &amp; CRAAP</span></div>
+            <div class="skill-progress"><span>Tìm cơ bản</span> → <span class="skill-after">5+ toán tử &amp; CRAAP (Bài 2)</span></div>
           </div>
           <div class="skill-row">
-            <div class="skill-head"><span>Prompt Engineering &amp; Tư duy AI</span><span>92%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width: 92%;"></div></div>
+            <div class="skill-head"><span>Prompt Engineering &amp; Tư duy AI</span></div>
+            <div class="skill-progress"><span>Hỏi chung chung</span> → <span class="skill-after">Khung R-C-T-C-F (Bài 3)</span></div>
           </div>
           <div class="skill-row">
-            <div class="skill-head"><span>Hợp tác trực tuyến &amp; Sáng tạo số</span><span>88%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width: 88%;"></div></div>
+            <div class="skill-head"><span>Hợp tác trực tuyến &amp; Sáng tạo số</span></div>
+            <div class="skill-progress"><span>Làm rời rạc</span> → <span class="skill-after">Kanban &amp; AI đa công cụ (Bài 4–5)</span></div>
           </div>
           <div class="skill-row">
-            <div class="skill-head"><span>Đạo đức AI &amp; Liêm chính học thuật</span><span>96%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width: 96%;"></div></div>
+            <div class="skill-head"><span>Đạo đức AI &amp; Liêm chính học thuật</span></div>
+            <div class="skill-progress"><span>Chưa rõ ranh giới</span> → <span class="skill-after">6 nguyên tắc rõ ràng (Bài 6)</span></div>
           </div>
         </article>
 
@@ -1581,7 +1776,7 @@
           <ul class="list-clean">
             <li><strong>Khó khăn 1 - Quá tải thông tin khi tìm tài liệu:</strong> Ban đầu tìm kiếm ra hàng triệu kết quả kém tin cậy. <em>Giải pháp:</em> Kết hợp bộ 5 toán tử tìm kiếm nâng cao và chấm điểm lọc theo bảng CRAAP.</li>
             <li><strong>Khó khăn 2 - Đồng bộ phong cách trình bày giữa 6 bài:</strong> Mỗi bài có định dạng khác nhau (ảnh, bảng, văn bản, sơ đồ). <em>Giải pháp:</em> Chuẩn hóa bố cục Bento Grid, bảng màu đồng nhất và xuất minh chứng rõ ràng.</li>
-            <li><strong>Khó khăn 3 - Ranh giới sử dụng AI hợp lệ:</strong> Ban đầu còn lúng túng về mức độ nhờ AI hỗ trợ. <em>Giải pháp:</em> Tự xây dựng và tuân thủ nghiêm ngặt Bộ 7 nguyên tắc AI có trách nhiệm ở Bài 6.</li>
+            <li><strong>Khó khăn 3 - Ranh giới sử dụng AI hợp lệ:</strong> Ban đầu còn lúng túng về mức độ nhờ AI hỗ trợ. <em>Giải pháp:</em> Tự xây dựng và tuân thủ nghiêm ngặt Bộ 6 nguyên tắc AI có trách nhiệm ở Bài 6.</li>
           </ul>
         </article>
 
@@ -1622,11 +1817,24 @@
     </section>
 
     <footer class="footer">
-      <p><strong>Digital Portfolio Cá Nhân</strong> - Môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</p>
-      <p>Thực hiện bởi: Nguyễn Thế Thiện Nhân (MSSV: 26000921) | Trường Đại học Khoa học Tự nhiên | Năm học 2026-2027</p>
+      <p><strong>Digital Portfolio Cá Nhân</strong> – Học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo (Lớp VNU1001)</p>
+      <p>Nguyễn Thế Thiện Nhân (MSSV: 26000921) | Ngành Công nghệ bán dẫn – Trường ĐH Khoa học Tự nhiên (ĐHQGHN) | <a href="mailto:26000921@hus.edu.vn" style="color: var(--primary);">26000921@hus.edu.vn</a></p>
     </footer>
 
   </main>
+
+  <button type="button" class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Lên đầu trang" title="Lên đầu trang">↑</button>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Đóng ảnh">&times;</button>
+    <div class="lightbox-inner">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+      <div class="lightbox-bar">
+        <span id="lightboxCap"></span>
+        <a class="lightbox-open-raw" id="lightboxRaw" href="#" target="_blank" rel="noopener noreferrer">Mở ảnh gốc ↗</a>
+      </div>
+    </div>
+  </div>
 
   <script>
     // Chuyển đổi giữa 3 trang chính: Giới thiệu - Dự án - Tổng kết
@@ -1723,6 +1931,54 @@
         btn.textContent = 'Chế độ sáng';
       }
     }
+
+    // Nút Lên đầu trang
+    (function() {
+      var topBtn = document.getElementById('backToTop');
+      if (!topBtn) return;
+      window.addEventListener('scroll', function() {
+        topBtn.classList.toggle('visible', window.scrollY > 260);
+      }, { passive: true });
+    })();
+
+    // Lightbox phóng to ảnh ngay trong trang
+    (function() {
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbCap = document.getElementById('lightboxCap');
+      var lbRaw = document.getElementById('lightboxRaw');
+      var lbClose = document.getElementById('lightboxClose');
+      if (!lb) return;
+
+      function closeLb() {
+        lb.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.evidence-fig a').forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          var img = link.querySelector('img');
+          if (!img) return;
+          e.preventDefault();
+          lbImg.src = img.currentSrc || img.src;
+          lbImg.alt = img.alt || '';
+          var fig = link.closest('figure');
+          var cap = fig ? fig.querySelector('figcaption') : null;
+          lbCap.textContent = cap ? cap.textContent : (img.alt || '');
+          lbRaw.href = link.href;
+          lb.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function(e) {
+        if (e.target === lb) closeLb();
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && lb.classList.contains('open')) closeLb();
+      });
+    })();
   </script>
 </body>
 </html>
