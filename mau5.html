@@ -1,69 +1,47 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="light">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Digital Portfolio — Nguyễn Thế Thiện Nhân (26000921)</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='Arial,sans-serif' font-size='26' font-weight='800' fill='%23ffffff'%3ETN%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f2447'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='Arial,sans-serif' font-size='26' font-weight='800' fill='%23ffffff'%3ETN%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f7f7f8;
+      --bg: #f2f5fb;
       --surface: #ffffff;
-      --surface-soft: #f1f2f4;
-      --text: #111111;
-      --text-muted: #4b5563;
-      --border: #e5e7eb;
-      --border-strong: #d1d5db;
-      --cta-bg: #111111;
+      --surface-soft: #eef3fb;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --brand: #0f2447;
+      --accent: #2563eb;
+      --accent-cyan: #0ea5e9;
+      --accent-soft: rgba(37, 99, 235, 0.09);
+      --border: #dce4f0;
+      --border-strong: #c4d2e8;
+      --cta-bg: #0f2447;
       --cta-text: #ffffff;
-      --cta-hover: #27272a;
-      --emerald: #16a34a;
-      --emerald-soft: rgba(22, 163, 74, 0.10);
+      --cta-hover: #1d4ed8;
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.11);
       --amber: #d97706;
       --amber-soft: rgba(217, 119, 6, 0.12);
       --danger: #dc2626;
       --danger-soft: rgba(220, 38, 38, 0.10);
       --blue: #0284c7;
       --blue-soft: rgba(2, 132, 199, 0.11);
-      --link: #111111;
-      --shadow-xs: 0 1px 2px rgba(17, 17, 17, 0.04);
-      --shadow-sm: 0 6px 20px rgba(17, 17, 17, 0.05);
-      --shadow-frame: 0 18px 36px rgba(17, 17, 17, 0.22);
+      --link: #1d4ed8;
+      --shadow-xs: 0 2px 6px rgba(15, 36, 71, 0.04);
+      --shadow-sm: 0 12px 30px rgba(15, 36, 71, 0.08);
+      --shadow-frame: 0 18px 36px rgba(15, 23, 42, 0.24);
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-sm: 10px;
       --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-mono: 'JetBrains Mono', Consolas, monospace;
-      --header-bg: rgba(247, 247, 248, 0.88);
-    }
-
-    [data-theme="dark"] {
-      --bg: #0c0d10;
-      --surface: #15171e;
-      --surface-soft: #1d202a;
-      --text: #f8fafc;
-      --text-muted: #cbd5e1;
-      --border: #262934;
-      --border-strong: #373c4d;
-      --cta-bg: #ffffff;
-      --cta-text: #0c0d10;
-      --cta-hover: #e5e7eb;
-      --emerald: #4ade80;
-      --emerald-soft: rgba(74, 222, 128, 0.14);
-      --amber: #fbbf24;
-      --amber-soft: rgba(251, 191, 36, 0.14);
-      --danger: #f87171;
-      --danger-soft: rgba(248, 113, 113, 0.14);
-      --blue: #38bdf8;
-      --blue-soft: rgba(56, 189, 248, 0.14);
-      --link: #f8fafc;
-      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
-      --shadow-sm: 0 10px 28px rgba(0, 0, 0, 0.38);
-      --shadow-frame: 0 18px 36px rgba(0, 0, 0, 0.55);
-      --header-bg: rgba(12, 13, 16, 0.88);
+      --header-bg: rgba(255, 255, 255, 0.86);
     }
 
     *, *::before, *::after {
@@ -79,11 +57,14 @@
     body {
       font-family: var(--font-sans);
       background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 8% 4%, rgba(37, 99, 235, 0.11), transparent 36%),
+        radial-gradient(circle at 92% 8%, rgba(14, 165, 233, 0.10), transparent 34%),
+        radial-gradient(circle at 50% 96%, rgba(99, 102, 241, 0.07), transparent 42%);
       color: var(--text);
       line-height: 1.65;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.22s ease, color 0.22s ease;
     }
 
     a {
@@ -179,10 +160,10 @@
     }
 
     .nav-btn.active {
-      color: var(--text);
+      color: var(--brand);
       font-weight: 700;
-      background: var(--surface);
-      box-shadow: inset 0 0 0 1px var(--border-strong);
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.25);
     }
 
     .actions {
@@ -219,15 +200,17 @@
     }
 
     .pill-btn.btn-primary {
-      background: var(--cta-bg);
-      color: var(--cta-text);
-      border-color: var(--cta-bg);
+      background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
     }
 
     .pill-btn.btn-primary:hover {
-      background: var(--cta-hover);
-      border-color: var(--cta-hover);
-      color: var(--cta-text);
+      background: linear-gradient(135deg, #0b1c39 0%, #1d4ed8 100%);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.30);
     }
 
     /* Icon/Utility buttons inside content */
@@ -291,33 +274,30 @@
     }
 
     /* ============================================
-       PAGE 1: EDITORIAL MINIMALIST HERO
+       PAGE 1: HERO + HỘP GIỚI THIỆU CÁ NHÂN
        ============================================ */
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
-      gap: 44px;
-      align-items: end;
-      padding: 18px 0 44px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 36px;
+      align-items: center;
+      padding: 20px 0 42px;
       border-bottom: 1px solid var(--border);
     }
 
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 18px;
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
     }
 
     .avatar-dot {
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: var(--cta-bg);
-      color: var(--cta-text);
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+      color: #ffffff;
       display: inline-grid;
       place-items: center;
       font-size: 0.68rem;
@@ -327,38 +307,36 @@
     }
 
     h1.hero-title {
-      font-size: clamp(2.15rem, 4.4vw, 3.45rem);
-      font-weight: 700;
-      line-height: 1.18;
-      letter-spacing: -0.03em;
-      margin-bottom: 20px;
-      color: var(--text);
+      font-size: clamp(2.15rem, 4.3vw, 3.45rem);
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: -0.032em;
+      color: var(--brand);
+    }
+
+    .hero-title-accent {
+      background: linear-gradient(95deg, var(--brand) 0%, var(--accent) 55%, var(--accent-cyan) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .hero-sub {
-      font-size: 1rem;
+      font-size: 0.99rem;
       color: var(--text-muted);
-      max-width: 560px;
-      line-height: 1.65;
-    }
-
-    .hero-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 18px;
-      padding-bottom: 4px;
+      max-width: 540px;
+      line-height: 1.68;
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 600;
-      color: var(--text);
+      color: var(--brand);
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       padding: 6px 13px;
       border-radius: 999px;
       box-shadow: var(--shadow-xs);
@@ -373,51 +351,130 @@
       flex-shrink: 0;
     }
 
-    .hero-bio {
-      font-size: 0.94rem;
-      color: var(--text-muted);
-      line-height: 1.65;
-    }
-
-    .meta-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chip {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 5px 11px;
-      border-radius: 999px;
-      text-decoration: none;
-      transition: border-color 0.18s ease;
-    }
-
-    a.chip:hover {
-      border-color: var(--text);
-    }
-
     .hero-cta-row {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 12px;
       margin-top: 4px;
     }
 
-    .hero-link {
-      display: inline-flex;
+    /* Hộp giới thiệu cá nhân */
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .profile-card::before {
+      content: "";
+      display: block;
+      height: 5px;
+      background: linear-gradient(90deg, var(--brand) 0%, var(--accent) 55%, var(--accent-cyan) 100%);
+    }
+
+    .profile-card-inner {
+      padding: 24px 26px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .profile-head {
+      display: flex;
       align-items: center;
-      gap: 5px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
+      gap: 14px;
+    }
+
+    .profile-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: 0.02em;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+    }
+
+    .profile-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .profile-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--brand);
+      line-height: 1.25;
+    }
+
+    .profile-school {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .profile-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .profile-meta-item {
+      background: #f6f9fe;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      min-width: 0;
+    }
+
+    .profile-meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .profile-meta-val {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--brand);
+      display: block;
+      word-break: break-word;
+      text-decoration: none;
+    }
+
+    a.profile-meta-val:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .profile-bio {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
       text-decoration: none;
       color: var(--text);
       border-bottom: 1.5px solid var(--border-strong);
@@ -657,7 +714,10 @@
       font-weight: 800;
       letter-spacing: -0.04em;
       line-height: 1.1;
-      color: var(--text);
+      background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .stat-label {
@@ -677,9 +737,9 @@
       letter-spacing: 0.05em;
       padding: 4px 10px;
       border-radius: 999px;
-      background: var(--surface-soft);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(37, 99, 235, 0.2);
       margin-bottom: 10px;
     }
 
@@ -710,7 +770,7 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--text);
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
     }
 
     /* Video Embed Card (Bài 4) */
@@ -792,14 +852,14 @@
     }
 
     .proj-tab:hover {
-      border-color: var(--text);
-      color: var(--text);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .proj-tab.active {
-      background: var(--cta-bg);
-      border-color: var(--cta-bg);
-      color: var(--cta-text);
+      background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 100%);
+      border-color: transparent;
+      color: #ffffff;
     }
 
     .task-card {
@@ -1314,14 +1374,15 @@
       transform: translateY(0);
     }
 
-    /* Footer */
+    /* Deep Editorial Navy Footer */
     .footer {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #0f1f3d 0%, #17305c 100%);
+      color: #f8fafc;
+      border: 1px solid #1e3a6e;
       border-radius: var(--radius-lg);
       margin-top: 56px;
-      padding: 30px 28px 20px;
-      box-shadow: var(--shadow-xs);
+      padding: 32px 30px 22px;
+      box-shadow: 0 18px 40px rgba(15, 31, 61, 0.18);
     }
 
     .footer-grid {
@@ -1329,7 +1390,7 @@
       grid-template-columns: 1.3fr 1.15fr 1fr;
       gap: 28px;
       padding-bottom: 22px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .footer-brand {
@@ -1337,17 +1398,26 @@
       align-items: center;
       gap: 10px;
       font-weight: 700;
-      font-size: 1rem;
-      color: var(--text);
+      font-size: 1.02rem;
+      color: #ffffff;
       margin-bottom: 10px;
       letter-spacing: -0.02em;
     }
 
+    .footer .avatar-dot {
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: #ffffff;
+    }
+
     .footer-desc {
       font-size: 0.85rem;
-      color: var(--text-muted);
-      line-height: 1.6;
+      color: #cbd5e1;
+      line-height: 1.65;
       max-width: 390px;
+    }
+
+    .footer-desc strong {
+      color: #ffffff;
     }
 
     .footer-col-title {
@@ -1356,7 +1426,7 @@
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: #93c5fd;
       margin-bottom: 12px;
     }
 
@@ -1364,14 +1434,14 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
 
     .footer-link {
       background: transparent;
       border: none;
       padding: 0;
-      color: var(--text);
+      color: #e2e8f0;
       font-family: inherit;
       font-size: 0.86rem;
       font-weight: 500;
@@ -1385,8 +1455,34 @@
     }
 
     .footer-link:hover {
-      color: var(--emerald);
+      color: #7dd3fc;
       transform: translateX(2px);
+    }
+
+    .footer-pdf-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #0f2447;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      transition: transform 0.16s ease, background-color 0.16s ease;
+      align-self: flex-start;
+    }
+
+    .footer-pdf-btn:hover {
+      background: #e0f2fe;
+      transform: translateY(-1px);
     }
 
     .footer-task-chips {
@@ -1400,9 +1496,9 @@
       font-family: var(--font-mono);
       font-size: 0.69rem;
       font-weight: 600;
-      color: var(--text-muted);
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 3px 7px;
       border-radius: 999px;
       cursor: pointer;
@@ -1411,9 +1507,9 @@
     }
 
     .footer-chip:hover {
-      color: var(--cta-text);
-      background: var(--cta-bg);
-      border-color: var(--cta-bg);
+      color: #0f2447;
+      background: #ffffff;
+      border-color: #ffffff;
     }
 
     .footer-bottom {
@@ -1424,27 +1520,27 @@
       flex-wrap: wrap;
       gap: 12px;
       font-size: 0.8rem;
-      color: var(--text-muted);
+      color: #cbd5e1;
     }
 
     .footer-top-btn {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-soft);
-      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.10);
+      color: #ffffff;
       font-family: inherit;
       font-size: 0.76rem;
       font-weight: 600;
       padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
-      transition: border-color 0.16s ease, transform 0.16s ease;
+      transition: background-color 0.16s ease, transform 0.16s ease;
     }
 
     .footer-top-btn:hover {
-      border-color: var(--text);
+      background: rgba(255, 255, 255, 0.2);
       transform: translateY(-1px);
     }
 
@@ -1501,6 +1597,9 @@
       }
       .card {
         padding: 20px;
+      }
+      .profile-meta-grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -1573,13 +1672,39 @@
       .footer {
         margin-top: 20px !important;
         padding: 14px 16px !important;
+        background: #ffffff !important;
+        color: #111111 !important;
         box-shadow: none !important;
-        border: 1px solid #d1d5db !important;
+        border: 1px solid #cbd5e1 !important;
       }
       .footer-grid {
         grid-template-columns: 1.4fr 1fr !important;
         gap: 16px !important;
         padding-bottom: 10px !important;
+        border-bottom-color: #e2e8f0 !important;
+      }
+      .footer-brand, .footer-desc, .footer-desc strong, .footer-link, .footer-bottom {
+        color: #111111 !important;
+      }
+      .footer-col-title {
+        color: #475569 !important;
+      }
+      .footer-pdf-btn {
+        background: #f1f5f9 !important;
+        color: #0f2447 !important;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .profile-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid !important;
+      }
+      .hero-title-accent, .stat-num {
+        color: #0f2447 !important;
+        background: none !important;
+        -webkit-background-clip: initial !important;
+        background-clip: initial !important;
       }
       .task-header, h2, h3, .sub-label {
         break-after: avoid !important;
@@ -1667,11 +1792,6 @@
           <button type="button" class="nav-btn" onclick="switchPage('projects', this)">Dự án (6)</button>
           <button type="button" class="nav-btn" onclick="switchPage('summary', this)">Tổng kết</button>
         </nav>
-
-        <div class="actions">
-          <button type="button" class="pill-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Chuyển chế độ sáng tối">Tối</button>
-          <a class="pill-btn btn-primary" href="https://ntthiennhann-oss.github.io/digital-portfolio-26000921/assets/20261224_26000921_NguyenTheThienNhan_Portfolio_FINAL.pdf" target="_blank" rel="noopener noreferrer">Xuất PDF</a>
-        </div>
       </div>
     </div>
   </header>
@@ -1684,35 +1804,56 @@
     <section id="page-intro" class="page-section active">
 
       <div class="hero-grid">
-        <div>
-          <div class="hero-eyebrow">
-            <span class="avatar-dot" aria-hidden="true">TN</span>
-            <span>Xin chào, tôi là Nguyễn Thế Thiện Nhân</span>
-          </div>
-          <h1 class="hero-title">Digital Portfolio<br />Công nghệ số &amp;<br />Ứng dụng AI</h1>
-          <p class="hero-sub">
-            Tổng hợp 6 bài tập thực hành của học phần <em>Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</em> tại Trường Đại học Khoa học Tự nhiên (ĐHQGHN) — trình bày gọn gàng, minh chứng xác thực và tuân thủ liêm chính học thuật.
-          </p>
-        </div>
-
-        <div class="hero-right">
+        <div class="hero-left">
           <span class="status-pill">
             <span class="status-dot" aria-hidden="true"></span>
             <span>VNU1001 &bull; Kỳ 1 năm 2026–2027 &bull; Nhóm ngành A</span>
           </span>
-          <p class="hero-bio">
-            Sinh viên ngành <strong>Công nghệ bán dẫn</strong>. Định hướng rèn luyện tư duy tổ chức dữ liệu khoa học, khai thác thông tin học thuật, thiết kế Prompt hiệu quả và sử dụng AI tạo sinh có trách nhiệm.
+          <h1 class="hero-title">Digital Portfolio<br /><span class="hero-title-accent">Công nghệ số &amp;</span><br />Ứng dụng AI</h1>
+          <p class="hero-sub">
+            Tổng hợp 6 bài tập thực hành của học phần <em>Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</em> tại Trường Đại học Khoa học Tự nhiên (ĐHQGHN) — trình bày gọn gàng, minh chứng xác thực và tuân thủ liêm chính học thuật.
           </p>
-          <div class="meta-chips">
-            <span class="chip">MSSV: 26000921</span>
-            <a class="chip" href="mailto:26000921@hus.edu.vn">26000921@hus.edu.vn</a>
-            <span class="chip">Công nghệ bán dẫn</span>
-          </div>
           <div class="hero-cta-row">
-            <button type="button" class="pill-btn btn-primary" onclick="openProjectTask('task1')">Xem 6 dự án</button>
-            <a class="hero-link" href="https://ntthiennhann-oss.github.io/digital-portfolio-26000921/assets/20261224_26000921_NguyenTheThienNhan_Portfolio_FINAL.pdf" target="_blank" rel="noopener noreferrer">Tải hồ sơ PDF &#8600;</a>
+            <button type="button" class="pill-btn btn-primary" onclick="openProjectTask('task1')">Xem 6 dự án &rarr;</button>
+            <button type="button" class="pill-btn" onclick="switchPage('summary', document.querySelectorAll('.nav-btn')[2])">Xem tổng kết</button>
           </div>
         </div>
+
+        <aside class="profile-card" aria-label="Hộp giới thiệu cá nhân">
+          <div class="profile-card-inner">
+            <div class="profile-head">
+              <div class="profile-avatar" aria-hidden="true">TN</div>
+              <div>
+                <span class="profile-kicker">Hồ sơ cá nhân</span>
+                <div class="profile-name">Nguyễn Thế Thiện Nhân</div>
+                <div class="profile-school">Trường ĐH Khoa học Tự nhiên (ĐHQGHN)</div>
+              </div>
+            </div>
+
+            <div class="profile-meta-grid">
+              <div class="profile-meta-item">
+                <span class="profile-meta-label">Mã sinh viên</span>
+                <span class="profile-meta-val">26000921</span>
+              </div>
+              <div class="profile-meta-item">
+                <span class="profile-meta-label">Ngành học</span>
+                <span class="profile-meta-val">Công nghệ bán dẫn</span>
+              </div>
+              <div class="profile-meta-item">
+                <span class="profile-meta-label">Lớp học phần</span>
+                <span class="profile-meta-val">VNU1001 (Nhóm A)</span>
+              </div>
+              <div class="profile-meta-item">
+                <span class="profile-meta-label">Email liên hệ</span>
+                <a class="profile-meta-val" href="mailto:26000921@hus.edu.vn">26000921@hus.edu.vn</a>
+              </div>
+            </div>
+
+            <p class="profile-bio">
+              Định hướng rèn luyện tư duy tổ chức dữ liệu khoa học, khai thác thông tin học thuật, thiết kế Prompt hiệu quả và sử dụng AI tạo sinh có trách nhiệm.
+            </p>
+          </div>
+        </aside>
       </div>
 
       <!-- LƯỚI TRƯNG BÀY 6 DỰ ÁN NỀN GRADIENT (3×2) -->
@@ -2686,7 +2827,6 @@
           <span class="section-kicker">Trang 03 &bull; Phản tư &amp; Đánh giá bản thân</span>
           <h2>Tổng kết hành trình học phần VNU1001</h2>
         </div>
-        <a class="pill-btn btn-primary" href="https://ntthiennhann-oss.github.io/digital-portfolio-26000921/assets/20261224_26000921_NguyenTheThienNhan_Portfolio_FINAL.pdf" target="_blank" rel="noopener noreferrer">Tải PDF hoàn thiện &#8599;</a>
       </div>
 
       <div class="bento-grid" style="margin-top: 10px;">
@@ -2827,12 +2967,12 @@
         </div>
 
         <div>
-          <div class="footer-col-title">Liên hệ &amp; Minh chứng</div>
+          <div class="footer-col-title">Liên hệ &amp; Xuất hồ sơ</div>
           <ul class="footer-links">
             <li><a class="footer-link" href="mailto:26000921@hus.edu.vn">Email: 26000921@hus.edu.vn</a></li>
-            <li><a class="footer-link" href="https://ntthiennhann-oss.github.io/digital-portfolio-26000921/assets/20261224_26000921_NguyenTheThienNhan_Portfolio_FINAL.pdf" target="_blank" rel="noopener noreferrer">Tải hồ sơ PDF (A4) &#8599;</a></li>
             <li><a class="footer-link" href="https://trello.com/b/dersyY0n" target="_blank" rel="noopener noreferrer">Bảng Trello nhóm &#8599;</a></li>
             <li><a class="footer-link" href="https://www.youtube.com/watch?v=6gGb73AyTdc" target="_blank" rel="noopener noreferrer">Video Bài tập nhóm giữa kỳ &#8599;</a></li>
+            <li><a class="footer-pdf-btn" href="https://ntthiennhann-oss.github.io/digital-portfolio-26000921/assets/20261224_26000921_NguyenTheThienNhan_Portfolio_FINAL.pdf" target="_blank" rel="noopener noreferrer">Xuất hồ sơ PDF (A4) &#8599;</a></li>
           </ul>
         </div>
       </div>
@@ -2930,27 +3070,6 @@
         if (icon) icon.textContent = '−';
       }
     }
-
-    // Chế độ Sáng / Tối kèm lưu localStorage (an toàn trong iframe)
-    function applyTheme(theme) {
-      var html = document.documentElement;
-      var btn = document.getElementById('themeBtn');
-      html.setAttribute('data-theme', theme);
-      if (btn) btn.textContent = theme === 'dark' ? 'Sáng' : 'Tối';
-    }
-
-    function toggleTheme() {
-      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
-      try { localStorage.setItem('portfolio-theme', next); } catch (e) {}
-    }
-
-    (function() {
-      try {
-        var saved = localStorage.getItem('portfolio-theme');
-        if (saved === 'dark' || saved === 'light') applyTheme(saved);
-      } catch (e) {}
-    })();
 
     // Nút Lên đầu trang
     (function() {
