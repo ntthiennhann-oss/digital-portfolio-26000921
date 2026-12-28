@@ -1295,7 +1295,7 @@
       border: 1px solid #1e3a6e;
       border-radius: var(--radius-lg);
       margin-top: 56px;
-      padding: 32px 30px 22px;
+      padding: 28px 30px;
       box-shadow: 0 18px 40px rgba(15, 31, 61, 0.18);
     }
 
@@ -1303,8 +1303,13 @@
       display: grid;
       grid-template-columns: 1.3fr 1.15fr 1fr;
       gap: 28px;
-      padding-bottom: 22px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      align-items: start;
+    }
+
+    .footer-meta-line {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      line-height: 1.5;
     }
 
     .footer-brand {
@@ -1426,38 +1431,6 @@
       border-color: #ffffff;
     }
 
-    .footer-bottom {
-      padding-top: 16px;
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.8rem;
-      color: #cbd5e1;
-    }
-
-    .footer-top-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(255, 255, 255, 0.10);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background-color 0.16s ease, transform 0.16s ease;
-    }
-
-    .footer-top-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-      transform: translateY(-1px);
-    }
-
     /* Responsive */
     @media (max-width: 1024px) {
       .showcase-grid {
@@ -1574,7 +1547,7 @@
       .evidence-fig, .video-card, .ethics-item, .prompt-box, .skill-row, .craap-bar-card, .table-wrap tr, .footer {
         break-inside: avoid !important;
       }
-      .video-embed, .footer-nav-col, .footer-bottom, .footer-top-btn {
+      .video-embed, .footer-nav-col {
         display: none !important;
       }
       .video-print-fallback {
@@ -1594,7 +1567,7 @@
         padding-bottom: 0 !important;
         border-bottom: none !important;
       }
-      .footer-brand, .footer-desc, .footer-desc strong, .footer-link, .footer-bottom {
+      .footer-brand, .footer-desc, .footer-desc strong, .footer-link, .footer-meta-line {
         color: #111111 !important;
       }
       .footer-col-title {
@@ -2837,18 +2810,13 @@
         </div>
 
         <div>
-          <div class="footer-col-title">Liên hệ &amp; Xuất hồ sơ</div>
+          <div class="footer-col-title">Liên hệ &amp; Nộp bài</div>
           <ul class="footer-links">
             <li><a class="footer-link" href="mailto:26000921@hus.edu.vn">Email: 26000921@hus.edu.vn</a></li>
-            <li><a class="footer-link" href="https://trello.com/b/dersyY0n" target="_blank" rel="noopener noreferrer">Bảng Trello nhóm &#8599;</a></li>
-            <li><a class="footer-link" href="https://www.youtube.com/watch?v=6gGb73AyTdc" target="_blank" rel="noopener noreferrer">Video Bài tập nhóm giữa kỳ &#8599;</a></li>
+            <li class="footer-meta-line">Học kỳ: Kỳ 1 năm 2026–2027</li>
             <li><a class="footer-pdf-btn" href="https://ntthiennhann-oss.github.io/digital-portfolio-26000921/assets/20261224_26000921_NguyenTheThienNhan_Portfolio_FINAL.pdf" target="_blank" rel="noopener noreferrer">Xuất hồ sơ PDF (A4) &#8599;</a></li>
           </ul>
         </div>
-      </div>
-
-      <div class="footer-bottom">
-        <button type="button" class="footer-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Lên đầu trang &uarr;</button>
       </div>
     </footer>
 
