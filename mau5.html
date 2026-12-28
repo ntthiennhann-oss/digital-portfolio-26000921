@@ -1847,13 +1847,13 @@
           <div class="showcase-stage stage-4">
             <div class="showcase-frame">
               <div class="frame-chrome"><i></i><i></i><i></i></div>
-              <img src="https://ntthiennhann-oss.github.io/digital-portfolio-26000921/assets/bai4-trello-kanban.png" alt="Minh họa Bài 4: Bảng Kanban Trello DuAnNhom_CongNgheSo_AI" />
+              <img src="https://ntthiennhann-oss.github.io/digital-portfolio-26000921/assets/bai4-trello-kanban.png?v=2" alt="Minh họa Bài 4: Bảng Trello nhóm QHT8-Nhóm 10 (trello.com/b/dersyY0n)" />
             </div>
           </div>
           <div class="showcase-body">
             <span class="showcase-meta">Bài 04 &bull; Mục 4.4</span>
             <h3 class="showcase-title">Hợp tác số &amp; Kanban nhóm</h3>
-            <p class="showcase-desc">Trello, Google Docs Suggesting, Drive, Meet cùng vai trò cá nhân và xử lý 3 thách thức.</p>
+            <p class="showcase-desc">Trello thật QHT8-Nhóm 10, video thuyết trình giữa kỳ, phân công 5 thành viên và 3 thách thức.</p>
             <span class="showcase-more">Xem chi tiết &#8599;</span>
           </div>
         </article>
@@ -2380,7 +2380,7 @@
         <div>
           <span class="sub-label">1. Mục tiêu &amp; Vai trò cá nhân</span>
           <p class="muted">
-            Trình bày minh chứng phối hợp nhóm học phần xoay quanh <strong>vai trò cá nhân của Nguyễn Thế Thiện Nhân</strong> (<em>điều phối kế hoạch, tổng hợp dữ liệu và kiểm duyệt đồng bộ tệp</em>) trên <strong>4 nhóm công cụ cộng tác</strong> theo BT3.
+            Trình bày minh chứng phối hợp thực tế của <strong>QHT8 – Nhóm 10 (5 thành viên)</strong> cho bài tập nhóm giữa kỳ chủ đề <em>“AI và công nghệ số trong lĩnh vực Công nghệ bán dẫn”</em>. Trong nhóm, <strong>Nguyễn Thế Thiện Nhân</strong> trực tiếp phụ trách <em>phân tích lợi ích và thách thức khi triển khai các ứng dụng AI trong Công nghệ bán dẫn</em> và <em>đồng thiết kế Slide thuyết trình (cùng Nguyễn Thị Thảo Nguyên)</em>.
           </p>
         </div>
 
@@ -2398,8 +2398,8 @@
               <tbody>
                 <tr>
                   <td><strong>1. Quản lý dự án</strong></td>
-                  <td>Trello (<code>DuAnNhom_CongNgheSo_AI</code>)</td>
-                  <td>Dựng 3 cột Kanban (Cần làm / Đang làm / Hoàn thành), tạo thẻ có hạn chót, nhãn ưu tiên và checklist nghiệm thu.</td>
+                  <td>Trello (<code>trello.com/b/dersyY0n</code>)</td>
+                  <td>Quản trị bảng 3 cột (<code>cần làm</code>, <code>đang thực hiện</code>, <code>hoàn thành</code>) với 9 thẻ phân rõ thành viên (TN, NT, ND, NL), hạn chót (<code>11/11</code>, <code>19/11</code>) và dấu tích hoàn thành.</td>
                 </tr>
                 <tr>
                   <td><strong>2. Đồng biên tập tài liệu</strong></td>
@@ -2408,65 +2408,80 @@
                 </tr>
                 <tr>
                   <td><strong>3. Lưu trữ &amp; phân quyền</strong></td>
-                  <td>Google Drive</td>
-                  <td>Tổ chức thư mục theo quy chuẩn Bài 1, phân quyền Xem / Bình luận / Chỉnh sửa đúng vai trò từng thành viên.</td>
+                  <td>Google Drive / Canva / CapCut</td>
+                  <td>Tổng hợp tài nguyên thuyết trình có trích nguồn, phối hợp làm Slide (Canva, PowerPoint) và biên tập Video (CapCut).</td>
                 </tr>
                 <tr>
                   <td><strong>4. Giao tiếp trực tuyến</strong></td>
                   <td>Google Meet / MS Teams</td>
-                  <td>Thống nhất họp nhanh định kỳ đầu tuần, ghi lại hành động cần làm và cập nhật trạng thái ngay lên thẻ Trello.</td>
+                  <td>Thống nhất dàn ý ~1,4 phút/phần, rà soát nội dung chung và cập nhật tiến độ ngay lên bảng Trello.</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
           <div class="kanban-controls">
-            <button type="button" class="icon-btn" onclick="filterKanban('all')">Tất cả thẻ</button>
-            <button type="button" class="icon-btn" onclick="filterKanban('high')">Ưu tiên cao</button>
-            <button type="button" class="icon-btn" onclick="filterKanban('design')">Thiết kế &amp; Nội dung</button>
-            <button type="button" class="icon-btn" onclick="filterKanban('review')">Kiểm duyệt</button>
+            <button type="button" class="icon-btn" onclick="filterKanban('all')">Tất cả thẻ (9)</button>
+            <button type="button" class="icon-btn" onclick="filterKanban('me')">Phần của Thiện Nhân</button>
+            <button type="button" class="icon-btn" onclick="filterKanban('content')">Nội dung thuyết trình</button>
+            <button type="button" class="icon-btn" onclick="filterKanban('prod')">Slide &amp; Edit video</button>
           </div>
 
           <div class="kanban-board" id="kanbanBoard">
             <div class="kanban-col">
-              <div class="kanban-col-title"><span>Cần làm (To Do)</span><span>2</span></div>
-              <div class="k-card" data-tag="design">
-                <span class="k-tag tag-blue">Thiết kế</span>
-                <div><strong>Hoàn thiện Slide thuyết trình</strong></div>
-                <div class="muted" style="font-size: 0.78rem;">Phụ trách: Minh Anh | Hạn: 26/12</div>
-              </div>
-              <div class="k-card" data-tag="review">
-                <span class="k-tag tag-amber">Kiểm duyệt</span>
-                <div><strong>Rà soát trích dẫn nguồn học thuật</strong></div>
-                <div class="muted" style="font-size: 0.78rem;">Phụ trách: Gia Huy | Hạn: 27/12</div>
+              <div class="kanban-col-title"><span>Cần làm</span><span>1</span></div>
+              <div class="k-card" data-tags="prod">
+                <span class="k-tag tag-amber">Edit video &bull; 19/11</span>
+                <div><strong>Edit video tổng hợp (Canva, CapCut, phụ đề)</strong></div>
+                <div class="muted" style="font-size: 0.78rem;">Phụ trách: Đình Nhân, Đức Nhân, Long Nhật</div>
               </div>
             </div>
 
             <div class="kanban-col">
-              <div class="kanban-col-title"><span>Đang làm (In Progress)</span><span>2</span></div>
-              <div class="k-card" data-tag="high">
-                <span class="k-tag tag-amber">Ưu tiên cao</span>
-                <div><strong>Tổng hợp số liệu &amp; rà soát tiến độ</strong></div>
-                <div class="muted" style="font-size: 0.78rem;">Phụ trách: Nguyễn Thế Thiện Nhân</div>
+              <div class="kanban-col-title"><span>Đang thực hiện</span><span>2</span></div>
+              <div class="k-card" data-tags="me prod">
+                <span class="k-tag tag-blue">Slide &bull; Của tôi</span>
+                <div><strong>Làm slide thuyết trình</strong></div>
+                <div class="muted" style="font-size: 0.78rem;">Phụ trách: Thảo Nguyên, Nguyễn Thế Thiện Nhân</div>
               </div>
-              <div class="k-card" data-tag="design">
-                <span class="k-tag tag-blue">Thiết kế</span>
-                <div><strong>Dựng Infographic quy trình AI</strong></div>
-                <div class="muted" style="font-size: 0.78rem;">Phụ trách: Thảo Vy</div>
+              <div class="k-card" data-tags="content">
+                <span class="k-tag tag-blue">Kiểm duyệt</span>
+                <div><strong>Rà soát nội dung &amp; trích nguồn</strong></div>
+                <div class="muted" style="font-size: 0.78rem;">Phụ trách: Thảo Nguyên (TN)</div>
               </div>
             </div>
 
             <div class="kanban-col">
-              <div class="kanban-col-title"><span>Hoàn thành (Done)</span><span>2</span></div>
-              <div class="k-card" data-tag="high">
-                <span class="k-tag tag-green">Đã duyệt</span>
-                <div><strong>Lập kế hoạch &amp; phân vai nhóm</strong></div>
-                <div class="muted" style="font-size: 0.78rem;">Đã đồng bộ trên Google Drive</div>
+              <div class="kanban-col-title"><span>Hoàn thành</span><span>6</span></div>
+              <div class="k-card" data-tags="content">
+                <span class="k-tag tag-green">Hoàn thành</span>
+                <div><strong>Tạo dàn ý, mạch thuyết trình giữa kỳ</strong></div>
+                <div class="muted" style="font-size: 0.78rem;">Phụ trách: Thảo Nguyên (TN)</div>
               </div>
-              <div class="k-card" data-tag="review">
-                <span class="k-tag tag-green">Đã duyệt</span>
-                <div><strong>Thiết lập Google Docs đồng biên tập</strong></div>
-                <div class="muted" style="font-size: 0.78rem;">Bật chế độ Đề xuất (Suggesting)</div>
+              <div class="k-card" data-tags="content">
+                <span class="k-tag tag-green">Hoàn thành</span>
+                <div><strong>1. Tổng quan về Công nghệ bán dẫn</strong></div>
+                <div class="muted" style="font-size: 0.78rem;">Phụ trách: Thảo Nguyên (TN)</div>
+              </div>
+              <div class="k-card" data-tags="content">
+                <span class="k-tag tag-green">Hoàn thành &bull; 11/11</span>
+                <div><strong>2. Ứng dụng AI trong CNBD tại Việt Nam</strong></div>
+                <div class="muted" style="font-size: 0.78rem;">Phụ trách: Nguyễn Đình Nhân</div>
+              </div>
+              <div class="k-card" data-tags="content">
+                <span class="k-tag tag-green">Hoàn thành</span>
+                <div><strong>3. Các prompt đơn giản, dễ hiểu</strong></div>
+                <div class="muted" style="font-size: 0.78rem;">Phụ trách: Trần Đức Nhân (ND)</div>
+              </div>
+              <div class="k-card" data-tags="me content">
+                <span class="k-tag tag-green">Hoàn thành &bull; Của tôi</span>
+                <div><strong>4. Lợi ích &amp; thách thức khi ứng dụng</strong></div>
+                <div class="muted" style="font-size: 0.78rem;">Phụ trách: Nguyễn Thế Thiện Nhân (NT)</div>
+              </div>
+              <div class="k-card" data-tags="content">
+                <span class="k-tag tag-green">Hoàn thành</span>
+                <div><strong>5. Kết luận &amp; định hướng phát triển</strong></div>
+                <div class="muted" style="font-size: 0.78rem;">Phụ trách: Nguyễn Long Nhật (NL)</div>
               </div>
             </div>
           </div>
@@ -2475,7 +2490,7 @@
         <div class="sub-block">
           <span class="sub-label">3. Sản phẩm &amp; Minh chứng trực tuyến</span>
           <div class="inline-links">
-            <a class="ext-link" href="https://trello.com/b/06ijUuLW/duannhomcongnghesoai" target="_blank" rel="noopener noreferrer">Mở bảng Trello thật &#8599;</a>
+            <a class="ext-link" href="https://trello.com/b/dersyY0n" target="_blank" rel="noopener noreferrer">Mở bảng Trello thật &#8599;</a>
             <a class="ext-link" href="https://docs.google.com/document/d/1IV0MY6tgbkX0tS1cPdjfAeNxcG4VdV4u9UFFULlpdFc/edit?tab=t.0" target="_blank" rel="noopener noreferrer">Mở Google Docs kế hoạch nhóm (Suggesting) &#8599;</a>
             <a class="ext-link" href="https://www.youtube.com/watch?v=6gGb73AyTdc" target="_blank" rel="noopener noreferrer">Video Bài tập nhóm (YouTube) &#8599;</a>
           </div>
@@ -2497,16 +2512,16 @@
           </figure>
           <div class="evidence-gallery">
             <figure class="evidence-fig">
-              <a href="https://ntthiennhann-oss.github.io/digital-portfolio-26000921/assets/bai4-trello-kanban.png" target="_blank" rel="noopener noreferrer">
-                <img src="https://ntthiennhann-oss.github.io/digital-portfolio-26000921/assets/bai4-trello-kanban.png" alt="Ảnh chụp thực tế bảng Kanban Trello DuAnNhom_CongNgheSo_AI" loading="lazy" />
+              <a href="https://ntthiennhann-oss.github.io/digital-portfolio-26000921/assets/bai4-trello-kanban.png?v=2" target="_blank" rel="noopener noreferrer">
+                <img src="https://ntthiennhann-oss.github.io/digital-portfolio-26000921/assets/bai4-trello-kanban.png?v=2" alt="Ảnh chụp thực tế bảng Trello nhóm QHT8-Nhóm 10 (trello.com/b/dersyY0n) gồm 3 cột Cần làm, Đang thực hiện, Hoàn thành và 9 thẻ công việc" loading="lazy" />
               </a>
-              <figcaption>Hình 4.1: Ảnh chụp thực tế bảng Trello Kanban <code>DuAnNhom_CongNgheSo_AI</code> (3 cột, 6 thẻ).</figcaption>
+              <figcaption>Hình 4.1: Ảnh chụp thực tế bảng Trello nhóm QHT8-Nhóm 10 (<code>trello.com/b/dersyY0n</code>) gồm 3 cột (Cần làm, Đang thực hiện, Hoàn thành) và 9 thẻ công việc.</figcaption>
             </figure>
             <figure class="evidence-fig">
-              <a href="https://ntthiennhann-oss.github.io/digital-portfolio-26000921/assets/bai4-bang-phan-cong-nhom.png" target="_blank" rel="noopener noreferrer">
-                <img src="https://ntthiennhann-oss.github.io/digital-portfolio-26000921/assets/bai4-bang-phan-cong-nhom.png" alt="Bảng phân công nhiệm vụ và theo dõi tiến độ dự án nhóm" loading="lazy" />
+              <a href="https://ntthiennhann-oss.github.io/digital-portfolio-26000921/assets/bai4-bang-phan-cong-nhom.png?v=2" target="_blank" rel="noopener noreferrer">
+                <img src="https://ntthiennhann-oss.github.io/digital-portfolio-26000921/assets/bai4-bang-phan-cong-nhom.png?v=2" alt="Bảng phân công nhiệm vụ 5 thành viên QHT8-Nhóm 10 cho chủ đề AI và công nghệ số trong lĩnh vực Công nghệ bán dẫn" loading="lazy" />
               </a>
-              <figcaption>Hình 4.2: Bảng phân công nhiệm vụ, công cụ phối hợp và theo dõi tiến độ nhóm.</figcaption>
+              <figcaption>Hình 4.2: Bảng phân công nhiệm vụ 5 thành viên QHT8-Nhóm 10 cho chủ đề “AI và công nghệ số trong lĩnh vực Công nghệ bán dẫn”.</figcaption>
             </figure>
           </div>
         </div>
@@ -2916,6 +2931,19 @@
             </table>
           </div>
         </article>
+
+        <article class="card col-12">
+          <span class="pill">Tài liệu tham khảo &amp; Liêm chính học thuật</span>
+          <h2>Nguồn tham khảo &amp; Minh chứng đã sử dụng</h2>
+          <ul class="list-clean" style="margin-top: 12px;">
+            <li><strong>UNESCO (2023)</strong> <em>Guidance for generative AI in education and research</em>. Paris: UNESCO Publishing. ISBN: 978-92-3-100612-8. DOI: <a href="https://doi.org/10.54675/EWZM9535" target="_blank" rel="noopener noreferrer">https://doi.org/10.54675/EWZM9535</a> (trích dẫn chuẩn Harvard).</li>
+            <li><strong>Đại học Quốc gia Hà Nội — Đội ngũ giảng viên VNU1001 (2026)</strong> <em>Đề cương &amp; hệ thống bài tập học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo (Nhóm ngành A, Kỳ 1 năm 2026–2027)</em>, VNU LMS.</li>
+            <li><strong>Minh chứng thực hành cá nhân &amp; Nhóm 10 (QHT8):</strong> Bảng Trello (<a href="https://trello.com/b/dersyY0n" target="_blank" rel="noopener noreferrer">https://trello.com/b/dersyY0n</a>), Video thuyết trình YouTube <em>BÀI TẬP NHÓM GIỮA KỲ</em> (<a href="https://www.youtube.com/watch?v=6gGb73AyTdc" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=6gGb73AyTdc</a>), Google Docs kế hoạch nhóm chế độ <em>Suggesting</em> (<a href="https://docs.google.com/document/d/1IV0MY6tgbkX0tS1cPdjfAeNxcG4VdV4u9UFFULlpdFc/edit?tab=t.0" target="_blank" rel="noopener noreferrer">mở tài liệu</a>) và 2 phiên thực hành Prompt trên Google Gemini (<a href="https://gemini.google.com/app/492d195a93d03b57" target="_blank" rel="noopener noreferrer">Prompt 1</a>, <a href="https://gemini.google.com/app/f68b5da2be447273" target="_blank" rel="noopener noreferrer">Prompt 2</a>).</li>
+          </ul>
+          <div class="callout emerald" style="margin-top: 14px;">
+            <strong>Tuyên bố minh bạch học thuật:</strong> Digital Portfolio do sinh viên <strong>Nguyễn Thế Thiện Nhân (26000921)</strong> tự tổng hợp, đối chiếu nguồn gốc thực tế và chịu trách nhiệm toàn bộ nội dung. Các công cụ AI tạo sinh chỉ được sử dụng hỗ trợ rà soát diễn đạt, gợi ý cấu trúc Prompt và tạo minh họa trực quan (đã kiểm duyệt lại trước khi xuất bản).
+          </div>
+        </article>
       </div>
     </section>
 
@@ -2955,7 +2983,7 @@
           <ul class="footer-links">
             <li><a class="footer-link" href="mailto:26000921@hus.edu.vn">Email: 26000921@hus.edu.vn</a></li>
             <li><a class="footer-link" href="https://ntthiennhann-oss.github.io/digital-portfolio-26000921/assets/20261224_26000921_NguyenTheThienNhan_Portfolio_FINAL.pdf" target="_blank" rel="noopener noreferrer">Tải hồ sơ PDF (A4) &#8599;</a></li>
-            <li><a class="footer-link" href="https://trello.com/b/06ijUuLW/duannhomcongnghesoai" target="_blank" rel="noopener noreferrer">Bảng Trello nhóm &#8599;</a></li>
+            <li><a class="footer-link" href="https://trello.com/b/dersyY0n" target="_blank" rel="noopener noreferrer">Bảng Trello nhóm &#8599;</a></li>
             <li><a class="footer-link" href="https://www.youtube.com/watch?v=6gGb73AyTdc" target="_blank" rel="noopener noreferrer">Video Bài tập nhóm giữa kỳ &#8599;</a></li>
           </ul>
         </div>
@@ -3039,10 +3067,11 @@
       }
     }
 
-    // Lọc thẻ Kanban (Bài 4)
+    // Lọc thẻ Kanban (Bài 4 — hỗ trợ nhiều tag cách nhau bởi dấu cách)
     function filterKanban(tag) {
       document.querySelectorAll('#kanbanBoard .k-card').forEach(function(card) {
-        if (tag === 'all' || card.getAttribute('data-tag') === tag) {
+        var tags = (card.getAttribute('data-tags') || '').split(' ');
+        if (tag === 'all' || tags.indexOf(tag) !== -1) {
           card.style.display = 'block';
         } else {
           card.style.display = 'none';
