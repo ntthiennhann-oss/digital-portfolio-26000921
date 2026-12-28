@@ -814,20 +814,6 @@
       margin-top: 2px;
     }
 
-    .score-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      font-family: var(--font-mono);
-      font-weight: 600;
-      font-size: 0.74rem;
-      padding: 5px 12px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
     .sub-block {
       margin-top: 20px;
     }
@@ -1443,7 +1429,7 @@
     .footer-bottom {
       padding-top: 16px;
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
@@ -1588,7 +1574,7 @@
       .evidence-fig, .video-card, .ethics-item, .prompt-box, .skill-row, .craap-bar-card, .table-wrap tr, .footer {
         break-inside: avoid !important;
       }
-      .video-embed, .footer-nav-col, .footer-top-btn {
+      .video-embed, .footer-nav-col, .footer-bottom, .footer-top-btn {
         display: none !important;
       }
       .video-print-fallback {
@@ -1605,8 +1591,8 @@
       .footer-grid {
         grid-template-columns: 1.4fr 1fr !important;
         gap: 16px !important;
-        padding-bottom: 10px !important;
-        border-bottom-color: #e2e8f0 !important;
+        padding-bottom: 0 !important;
+        border-bottom: none !important;
       }
       .footer-brand, .footer-desc, .footer-desc strong, .footer-link, .footer-bottom {
         color: #111111 !important;
@@ -1783,7 +1769,7 @@
             </div>
           </div>
           <div class="showcase-body">
-            <span class="showcase-meta">Bài 01 &bull; Mục 1.4</span>
+            <span class="showcase-meta">Bài 01</span>
             <h3 class="showcase-title">Quản lý tệp &amp; Cây thư mục</h3>
             <p class="showcase-desc">Cấu trúc 3 tầng, quy tắc đặt tên chuẩn ISO và quy trình 12 bước Windows File Explorer.</p>
             <span class="showcase-more">Xem chi tiết &#8599;</span>
@@ -1798,7 +1784,7 @@
             </div>
           </div>
           <div class="showcase-body">
-            <span class="showcase-meta">Bài 02 &bull; Mục 2.4</span>
+            <span class="showcase-meta">Bài 02</span>
             <h3 class="showcase-title">Tìm kiếm học thuật &amp; CRAAP</h3>
             <p class="showcase-desc">Chiến lược 5+ toán tử nâng cao, chấm điểm CRAAP và chuẩn trích dẫn Harvard.</p>
             <span class="showcase-more">Xem chi tiết &#8599;</span>
@@ -1813,7 +1799,7 @@
             </div>
           </div>
           <div class="showcase-body">
-            <span class="showcase-meta">Bài 03 &bull; Mục 3.4</span>
+            <span class="showcase-meta">Bài 03</span>
             <h3 class="showcase-title">Kỹ thuật viết Prompt AI</h3>
             <p class="showcase-desc">3 tác vụ học tập, 3 tầng Prompt Engineering và đối chứng trực tiếp trên Gemini.</p>
             <span class="showcase-more">Xem chi tiết &#8599;</span>
@@ -1828,7 +1814,7 @@
             </div>
           </div>
           <div class="showcase-body">
-            <span class="showcase-meta">Bài 04 &bull; Mục 4.4</span>
+            <span class="showcase-meta">Bài 04</span>
             <h3 class="showcase-title">Hợp tác số &amp; Kanban nhóm</h3>
             <p class="showcase-desc">Trello thật QHT8-Nhóm 10, video thuyết trình giữa kỳ, phân công 5 thành viên và 3 thách thức.</p>
             <span class="showcase-more">Xem chi tiết &#8599;</span>
@@ -1843,7 +1829,7 @@
             </div>
           </div>
           <div class="showcase-body">
-            <span class="showcase-meta">Bài 05 &bull; Mục 5.4</span>
+            <span class="showcase-meta">Bài 05</span>
             <h3 class="showcase-title">Sáng tạo nội dung với AI</h3>
             <p class="showcase-desc">Infographic hoàn thiện, so sánh 3 nhóm công cụ GenAI và vai trò sáng tạo của con người.</p>
             <span class="showcase-more">Xem chi tiết &#8599;</span>
@@ -1858,7 +1844,7 @@
             </div>
           </div>
           <div class="showcase-body">
-            <span class="showcase-meta">Bài 06 &bull; Mục 6.4</span>
+            <span class="showcase-meta">Bài 06</span>
             <h3 class="showcase-title">AI có trách nhiệm &amp; Liêm chính</h3>
             <p class="showcase-desc">Chính sách UNESCO (2023), 3 vấn đề đạo đức cốt lõi và bộ 6 nguyên tắc cá nhân.</p>
             <span class="showcase-more">Xem chi tiết &#8599;</span>
@@ -1908,10 +1894,9 @@
       <article id="task1" class="card task-card">
         <div class="task-header">
           <div>
-            <span class="pill">Bài 1 &bull; Mục 1.4 (BT1) | Máy tính &amp; thiết bị ngoại vi</span>
+            <span class="pill">Bài 1 | Máy tính &amp; thiết bị ngoại vi</span>
             <h2>Thao tác cơ bản với tệp tin &amp; Thiết kế cấu trúc thư mục khoa học</h2>
           </div>
-          <span class="score-badge">Rubric Mức 4 &bull; Khoa học &amp; Nhất quán</span>
         </div>
 
         <div>
@@ -2062,10 +2047,9 @@
       <article id="task2" class="card task-card hidden-task">
         <div class="task-header">
           <div>
-            <span class="pill">Bài 2 &bull; Mục 2.4 (BT2) | Khai thác dữ liệu &amp; thông tin</span>
+            <span class="pill">Bài 2 | Khai thác dữ liệu &amp; thông tin</span>
             <h2>Tìm kiếm học thuật bằng toán tử nâng cao &amp; Đánh giá nguồn tin CRAAP</h2>
           </div>
-          <span class="score-badge">Rubric Mức 4 &bull; 5+ Toán tử &amp; CRAAP</span>
         </div>
 
         <div>
@@ -2209,10 +2193,9 @@
       <article id="task3" class="card task-card hidden-task">
         <div class="task-header">
           <div>
-            <span class="pill">Bài 3 &bull; Mục 3.4 (BT2) | Tổng quan về Trí tuệ nhân tạo</span>
+            <span class="pill">Bài 3 | Tổng quan về Trí tuệ nhân tạo</span>
             <h2>Kỹ thuật viết Prompt hiệu quả (Prompt Engineering) cho học tập</h2>
           </div>
-          <span class="score-badge">Rubric Mức 4 &bull; 3 Tác vụ &amp; 3 Cấp độ</span>
         </div>
 
         <div>
@@ -2320,10 +2303,9 @@
       <article id="task4" class="card task-card hidden-task">
         <div class="task-header">
           <div>
-            <span class="pill">Bài 4 &bull; Mục 4.4 (BT3) | Giao tiếp &amp; hợp tác trong môi trường số</span>
+            <span class="pill">Bài 4 | Giao tiếp &amp; hợp tác trong môi trường số</span>
             <h2>Quản lý dự án nhóm trực tuyến với 4 nhóm công cụ cộng tác</h2>
           </div>
-          <span class="score-badge">Rubric Mức 4 &bull; Kanban &amp; Vai trò cá nhân</span>
         </div>
 
         <div>
@@ -2442,10 +2424,9 @@
       <article id="task5" class="card task-card hidden-task">
         <div class="task-header">
           <div>
-            <span class="pill">Bài 5 &bull; Mục 5.4 (BT2) | Sáng tạo nội dung số</span>
+            <span class="pill">Bài 5 | Sáng tạo nội dung số</span>
             <h2>Ứng dụng AI tạo sinh thiết kế Infographic truyền thông an toàn số</h2>
           </div>
-          <span class="score-badge">Rubric Mức 4 &bull; Đa công cụ &amp; Con người làm chủ</span>
         </div>
 
         <div>
@@ -2574,10 +2555,9 @@
       <article id="task6" class="card task-card hidden-task">
         <div class="task-header">
           <div>
-            <span class="pill">Bài 6 &bull; Mục 6.4 (BT4) | An toàn &amp; liêm chính học thuật số</span>
+            <span class="pill">Bài 6 | An toàn &amp; liêm chính học thuật số</span>
             <h2>Bộ 6 Nguyên tắc Cá nhân về Sử dụng AI Có Trách nhiệm</h2>
           </div>
-          <span class="score-badge">Rubric Mức 4 &bull; Phản biện &amp; Giải pháp</span>
         </div>
 
         <div>
@@ -2867,7 +2847,6 @@
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2026 Nguyễn Thế Thiện Nhân (26000921) &bull; Cam kết liêm chính học thuật</span>
         <button type="button" class="footer-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Lên đầu trang &uarr;</button>
       </div>
     </footer>
