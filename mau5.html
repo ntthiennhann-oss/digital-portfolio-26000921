@@ -307,7 +307,7 @@
     }
 
     h1.hero-title {
-      font-size: clamp(2.15rem, 4.3vw, 3.45rem);
+      font-size: clamp(2.35rem, 4.6vw, 3.7rem);
       font-weight: 800;
       line-height: 1.16;
       letter-spacing: -0.032em;
@@ -319,44 +319,6 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-    }
-
-    .hero-sub {
-      font-size: 0.99rem;
-      color: var(--text-muted);
-      max-width: 540px;
-      line-height: 1.68;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.77rem;
-      font-weight: 600;
-      color: var(--brand);
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      padding: 6px 13px;
-      border-radius: 999px;
-      box-shadow: var(--shadow-xs);
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 0 3px var(--emerald-soft);
-      flex-shrink: 0;
-    }
-
-    .hero-cta-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 4px;
     }
 
     /* Hộp giới thiệu cá nhân */
@@ -691,40 +653,6 @@
     .col-6 { grid-column: span 6; }
     .col-5 { grid-column: span 5; }
     .col-4 { grid-column: span 4; }
-
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 28px;
-    }
-
-    .stat-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .stat-num {
-      font-size: 1.85rem;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.1;
-      background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .stat-label {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
 
     .pill {
       display: inline-flex;
@@ -1589,9 +1517,6 @@
       .footer-grid {
         grid-template-columns: 1fr;
       }
-      .stats-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
       .col-8, .col-7, .col-6, .col-5, .col-4 {
         grid-column: span 12;
       }
@@ -1631,10 +1556,10 @@
         margin: 0;
       }
       .hero-grid {
-        grid-template-columns: 1.3fr 1fr !important;
+        grid-template-columns: 1.2fr 1fr !important;
         gap: 20px !important;
         padding: 8px 0 18px !important;
-        align-items: start !important;
+        align-items: center !important;
       }
       h1.hero-title {
         font-size: 26pt !important;
@@ -1660,7 +1585,7 @@
       #task1 {
         break-before: auto !important;
       }
-      .evidence-fig, .video-card, .ethics-item, .prompt-box, .stat-item, .skill-row, .craap-bar-card, .table-wrap tr, .footer {
+      .evidence-fig, .video-card, .ethics-item, .prompt-box, .skill-row, .craap-bar-card, .table-wrap tr, .footer {
         break-inside: avoid !important;
       }
       .video-embed, .footer-nav-col, .footer-top-btn {
@@ -1700,7 +1625,7 @@
         border: 1px solid #cbd5e1 !important;
         break-inside: avoid !important;
       }
-      .hero-title-accent, .stat-num {
+      .hero-title-accent {
         color: #0f2447 !important;
         background: none !important;
         -webkit-background-clip: initial !important;
@@ -1708,11 +1633,6 @@
       }
       .task-header, h2, h3, .sub-label {
         break-after: avoid !important;
-      }
-      .stats-strip {
-        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-        gap: 10px !important;
-        margin-top: 16px !important;
       }
       .bento-grid {
         gap: 12px !important;
@@ -1805,18 +1725,7 @@
 
       <div class="hero-grid">
         <div class="hero-left">
-          <span class="status-pill">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>VNU1001 &bull; Kỳ 1 năm 2026–2027 &bull; Nhóm ngành A</span>
-          </span>
           <h1 class="hero-title">Digital Portfolio<br /><span class="hero-title-accent">Công nghệ số &amp;</span><br />Ứng dụng AI</h1>
-          <p class="hero-sub">
-            Tổng hợp 6 bài tập thực hành của học phần <em>Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</em> tại Trường Đại học Khoa học Tự nhiên (ĐHQGHN) — trình bày gọn gàng, minh chứng xác thực và tuân thủ liêm chính học thuật.
-          </p>
-          <div class="hero-cta-row">
-            <button type="button" class="pill-btn btn-primary" onclick="openProjectTask('task1')">Xem 6 dự án &rarr;</button>
-            <button type="button" class="pill-btn" onclick="switchPage('summary', document.querySelectorAll('.nav-btn')[2])">Xem tổng kết</button>
-          </div>
         </div>
 
         <aside class="profile-card" aria-label="Hộp giới thiệu cá nhân">
@@ -1957,27 +1866,7 @@
         </article>
       </div>
 
-      <!-- CHỈ SỐ THẬT CỦA PORTFOLIO -->
-      <div class="stats-strip">
-        <div class="stat-item">
-          <span class="stat-num">6/6</span>
-          <span class="stat-label">Bài tập thành phần hoàn thiện</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-num">11</span>
-          <span class="stat-label">Ảnh &amp; bảng minh chứng xác thực</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-num">5+</span>
-          <span class="stat-label">Toán tử tìm kiếm học thuật</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-num">6</span>
-          <span class="stat-label">Nguyên tắc liêm chính AI</span>
-        </div>
-      </div>
-
-      <!-- MỤC TIÊU & BỐI CẢNH HỌC PHẦN VNU1001 -->
+      <!-- MỤC TIÊU HỌC TẬP -->
       <div class="bento-grid">
         <article class="card col-6">
           <span class="pill">Định hướng học tập</span>
