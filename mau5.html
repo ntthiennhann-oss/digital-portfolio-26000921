@@ -885,33 +885,6 @@
       line-height: 1.7;
     }
 
-    .inline-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .ext-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text);
-      text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      transition: border-color 0.18s ease, transform 0.18s ease;
-    }
-
-    .ext-link:hover {
-      border-color: var(--text);
-      transform: translateY(-1px);
-    }
-
     /* Interactive Folder Tree (Bài 1) */
     .tree-box {
       background: #111318;
@@ -1075,48 +1048,7 @@
       color: var(--text);
     }
 
-    /* Interactive Kanban (Bài 4) */
-    .kanban-controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 12px 0;
-    }
-
-    .kanban-board {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .kanban-col {
-      background: var(--surface-soft);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      border: 1px solid var(--border);
-    }
-
-    .kanban-col-title {
-      font-weight: 700;
-      font-size: 0.83rem;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: var(--text);
-    }
-
-    .k-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      margin-bottom: 10px;
-      font-size: 0.84rem;
-    }
-
-    .k-card:last-child { margin-bottom: 0; }
-
+    /* Status / Label Tags */
     .k-tag {
       display: inline-block;
       font-family: var(--font-mono);
@@ -1556,7 +1488,6 @@
       }
       .showcase-grid,
       .compare-grid,
-      .kanban-board,
       .evidence-gallery,
       .craap-bars,
       .footer-grid {
@@ -1589,7 +1520,7 @@
         font-size: 9.2pt !important;
         line-height: 1.48 !important;
       }
-      .topbar, .project-pills, .kanban-controls, .task-pager, .back-to-top, .lightbox, .no-print {
+      .topbar, .project-pills, .task-pager, .back-to-top, .lightbox, .no-print {
         display: none !important;
       }
       .page-section, .task-card.hidden-task, .ethics-body, .tree-children.collapsed {
@@ -1630,7 +1561,7 @@
       #task1 {
         break-before: auto !important;
       }
-      .evidence-fig, .video-card, .ethics-item, .prompt-box, .stat-item, .skill-row, .craap-bar-card, .table-wrap tr, .k-card, .footer {
+      .evidence-fig, .video-card, .ethics-item, .prompt-box, .stat-item, .skill-row, .craap-bar-card, .table-wrap tr, .footer {
         break-inside: avoid !important;
       }
       .video-embed, .footer-nav-col, .footer-top-btn {
@@ -1676,10 +1607,6 @@
       .compare-grid, .craap-bars {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         gap: 10px !important;
-      }
-      .kanban-board {
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 8px !important;
       }
       .showcase-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
@@ -2219,10 +2146,6 @@
             UNESCO (2023) <em>Guidance for generative AI in education and research</em>. Paris: UNESCO Publishing. doi:10.54675/EWZM9535.
           </div>
 
-          <div class="inline-links">
-            <a class="ext-link" href="https://doi.org/10.54675/EWZM9535" target="_blank" rel="noopener noreferrer">Mở tài liệu gốc UNESCO (DOI) &#8599;</a>
-          </div>
-
           <div class="evidence-gallery">
             <figure class="evidence-fig">
               <a href="https://ntthiennhann-oss.github.io/digital-portfolio-26000921/assets/bai2-unesco-2023.png" target="_blank" rel="noopener noreferrer">
@@ -2334,10 +2257,6 @@
 
         <div class="sub-block">
           <span class="sub-label">3. Sản phẩm &amp; Minh chứng thực tế trên Gemini</span>
-          <div class="inline-links">
-            <a class="ext-link" href="https://gemini.google.com/app/492d195a93d03b57" target="_blank" rel="noopener noreferrer">Phiên Gemini Prompt 1 &#8599;</a>
-            <a class="ext-link" href="https://gemini.google.com/app/f68b5da2be447273" target="_blank" rel="noopener noreferrer">Phiên Gemini Prompt 2 (R-C-T-C-F) &#8599;</a>
-          </div>
           <div class="evidence-gallery">
             <figure class="evidence-fig">
               <a href="https://ntthiennhann-oss.github.io/digital-portfolio-26000921/assets/bai3-prompt1-gemini.png" target="_blank" rel="noopener noreferrer">
@@ -2419,81 +2338,10 @@
               </tbody>
             </table>
           </div>
-
-          <div class="kanban-controls">
-            <button type="button" class="icon-btn" onclick="filterKanban('all')">Tất cả thẻ (9)</button>
-            <button type="button" class="icon-btn" onclick="filterKanban('me')">Phần của Thiện Nhân</button>
-            <button type="button" class="icon-btn" onclick="filterKanban('content')">Nội dung thuyết trình</button>
-            <button type="button" class="icon-btn" onclick="filterKanban('prod')">Slide &amp; Edit video</button>
-          </div>
-
-          <div class="kanban-board" id="kanbanBoard">
-            <div class="kanban-col">
-              <div class="kanban-col-title"><span>Cần làm</span><span>1</span></div>
-              <div class="k-card" data-tags="prod">
-                <span class="k-tag tag-amber">Edit video &bull; 19/11</span>
-                <div><strong>Edit video tổng hợp (Canva, CapCut, phụ đề)</strong></div>
-                <div class="muted" style="font-size: 0.78rem;">Phụ trách: Đình Nhân, Đức Nhân, Long Nhật</div>
-              </div>
-            </div>
-
-            <div class="kanban-col">
-              <div class="kanban-col-title"><span>Đang thực hiện</span><span>2</span></div>
-              <div class="k-card" data-tags="me prod">
-                <span class="k-tag tag-blue">Slide &bull; Của tôi</span>
-                <div><strong>Làm slide thuyết trình</strong></div>
-                <div class="muted" style="font-size: 0.78rem;">Phụ trách: Thảo Nguyên, Nguyễn Thế Thiện Nhân</div>
-              </div>
-              <div class="k-card" data-tags="content">
-                <span class="k-tag tag-blue">Kiểm duyệt</span>
-                <div><strong>Rà soát nội dung &amp; trích nguồn</strong></div>
-                <div class="muted" style="font-size: 0.78rem;">Phụ trách: Thảo Nguyên (TN)</div>
-              </div>
-            </div>
-
-            <div class="kanban-col">
-              <div class="kanban-col-title"><span>Hoàn thành</span><span>6</span></div>
-              <div class="k-card" data-tags="content">
-                <span class="k-tag tag-green">Hoàn thành</span>
-                <div><strong>Tạo dàn ý, mạch thuyết trình giữa kỳ</strong></div>
-                <div class="muted" style="font-size: 0.78rem;">Phụ trách: Thảo Nguyên (TN)</div>
-              </div>
-              <div class="k-card" data-tags="content">
-                <span class="k-tag tag-green">Hoàn thành</span>
-                <div><strong>1. Tổng quan về Công nghệ bán dẫn</strong></div>
-                <div class="muted" style="font-size: 0.78rem;">Phụ trách: Thảo Nguyên (TN)</div>
-              </div>
-              <div class="k-card" data-tags="content">
-                <span class="k-tag tag-green">Hoàn thành &bull; 11/11</span>
-                <div><strong>2. Ứng dụng AI trong CNBD tại Việt Nam</strong></div>
-                <div class="muted" style="font-size: 0.78rem;">Phụ trách: Nguyễn Đình Nhân</div>
-              </div>
-              <div class="k-card" data-tags="content">
-                <span class="k-tag tag-green">Hoàn thành</span>
-                <div><strong>3. Các prompt đơn giản, dễ hiểu</strong></div>
-                <div class="muted" style="font-size: 0.78rem;">Phụ trách: Trần Đức Nhân (ND)</div>
-              </div>
-              <div class="k-card" data-tags="me content">
-                <span class="k-tag tag-green">Hoàn thành &bull; Của tôi</span>
-                <div><strong>4. Lợi ích &amp; thách thức khi ứng dụng</strong></div>
-                <div class="muted" style="font-size: 0.78rem;">Phụ trách: Nguyễn Thế Thiện Nhân (NT)</div>
-              </div>
-              <div class="k-card" data-tags="content">
-                <span class="k-tag tag-green">Hoàn thành</span>
-                <div><strong>5. Kết luận &amp; định hướng phát triển</strong></div>
-                <div class="muted" style="font-size: 0.78rem;">Phụ trách: Nguyễn Long Nhật (NL)</div>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div class="sub-block">
           <span class="sub-label">3. Sản phẩm &amp; Minh chứng trực tuyến</span>
-          <div class="inline-links">
-            <a class="ext-link" href="https://trello.com/b/dersyY0n" target="_blank" rel="noopener noreferrer">Mở bảng Trello thật &#8599;</a>
-            <a class="ext-link" href="https://docs.google.com/document/d/1IV0MY6tgbkX0tS1cPdjfAeNxcG4VdV4u9UFFULlpdFc/edit?tab=t.0" target="_blank" rel="noopener noreferrer">Mở Google Docs kế hoạch nhóm (Suggesting) &#8599;</a>
-            <a class="ext-link" href="https://www.youtube.com/watch?v=6gGb73AyTdc" target="_blank" rel="noopener noreferrer">Video Bài tập nhóm (YouTube) &#8599;</a>
-          </div>
           <figure class="video-card">
             <div class="video-embed">
               <iframe
@@ -3065,18 +2913,6 @@
       } else {
         el.textContent = el.textContent.replace('[+]', '[-]');
       }
-    }
-
-    // Lọc thẻ Kanban (Bài 4 — hỗ trợ nhiều tag cách nhau bởi dấu cách)
-    function filterKanban(tag) {
-      document.querySelectorAll('#kanbanBoard .k-card').forEach(function(card) {
-        var tags = (card.getAttribute('data-tags') || '').split(' ');
-        if (tag === 'all' || tags.indexOf(tag) !== -1) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
-        }
-      });
     }
 
     // Accordion độc quyền 1 cột (Bài 6): mỗi lần chỉ mở 1 mục
